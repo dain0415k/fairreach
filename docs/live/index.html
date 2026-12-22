@@ -204,8 +204,8 @@ function showMine(d) {
   for (const r of d.rows.slice(0, 12)) html += `<tr><td>${r.problem}</td><td>${r.label}</td><td class="n">${r.ref.toFixed(1)}</td><td class="n">${r.you == null ? "–" : r.you.toFixed(1)}</td><td class="n ${r.gap == null || r.gap >= 1 ? "warn" : ""}">${fmt(r.gap)}</td></tr>`;
   box.innerHTML = html + "</table>";
 }
-$("me").onclick = () => { const y = you(); if (!y) { $("h").focus(); $("mine").hidden = false; $("mine").innerHTML = "<p class='note'>Type your height first (120 to 215 cm).</p>"; return; } setBusy(true); worker.postMessage({ kind: "personal", id: ++seq, height: y.height, ape: y.ape }); };
-$("h").onchange = $("ape").onchange = () => { if (!busy) refresh(); };
+$("me").onclick = () => { const y = you(); if (!y) { $("h").focus(); $("mine").hidden = false; $("mine").innerHTML = "<p class='note'>Type your height first (120 to 215 cm).</p>"; return; } refresh(); setBusy(true); worker.postMessage({ kind: "personal", id: 0, height: y.height, ape: y.ape }); };
+$("h").onchange = $("ape").onchange = $("h").oninput = $("ape").oninput = () => { if (!busy) refresh(); };
 $("prob").onchange = pick;
 $("wall-pick").onchange = () => { setBusy(true); $("log").innerHTML = ""; worker.postMessage({ kind: "wall", id: ++seq, wall: $("wall-pick").value }); };
 $("reset").onclick = () => { cur = clone(original); fixed = null; $("apply").disabled = true; refresh(); };

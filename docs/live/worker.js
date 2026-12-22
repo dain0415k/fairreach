@@ -7,7 +7,7 @@ const ready = (async () => {
   const buf = await (await fetch("fairreach.zip")).arrayBuffer();
   py.unpackArchive(new Uint8Array(buf), "zip");
   web = py.pyimport("fairreach.web");
-  postMessage({ type: "ready", data: JSON.parse(web.init_json(40, "moonboard")) });
+  postMessage({ type: "ready", data: JSON.parse(web.init_json(60, "moonboard")) });
 })().catch((e) => postMessage({ type: "error", message: String(e) }));
 
 onmessage = async (msg) => {
@@ -16,7 +16,7 @@ onmessage = async (msg) => {
   const emit = (s) => postMessage({ type: "event", id, event: JSON.parse(s) });
   try {
     let out;
-    if (kind === "wall") out = web.init_json(40, wall);
+    if (kind === "wall") out = web.init_json(60, wall);
     else if (kind === "betas") out = web.betas_json(JSON.stringify(problem), height ?? null, ape ?? null);
     else if (kind === "personal") out = web.personal_json(height, ape);
     else if (kind === "fix") out = web.fix_json(JSON.stringify(problem), emit);
