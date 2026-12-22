@@ -1,0 +1,45 @@
+{
+ "question": "Are problems whose names mention reach harder for short climbers (relative to tall ones) than other problems of the same grade?",
+ "problems": 12958,
+ "reach_named": {
+  "short_minus_tall_gap_V": {
+   "problems_with_word": 153,
+   "other_problems": 12805,
+   "mean_with_word": 1.355,
+   "mean_others": 1.171,
+   "difference": 0.183,
+   "p_greater": 0.006,
+   "p_less": 0.9945
+  },
+  "share_1V_harder_for_150cm": {
+   "problems_with_word": 153,
+   "other_problems": 12805,
+   "mean_with_word": 0.32,
+   "mean_others": 0.228,
+   "difference": 0.093,
+   "p_greater": 0.0085,
+   "p_less": 0.996
+  }
+ },
+ "short_named": {
+  "short_minus_tall_gap_V": {
+   "problems_with_word": 70,
+   "other_problems": 12888,
+   "mean_with_word": 1.013,
+   "mean_others": 1.174,
+   "difference": -0.161,
+   "p_greater": 0.915,
+   "p_less": 0.0855
+  },
+  "share_1V_harder_for_150cm": {
+   "problems_with_word": 70,
+   "other_problems": 12888,
+   "mean_with_word": 0.186,
+   "mean_others": 0.229,
+   "difference": -0.043,
+   "p_greater": 0.7021,
+   "p_less": 0.4088
+  }
+ },
+ "method": "stratified permutation test within V-grade, 2000 shuffles"
+}

@@ -199,7 +199,7 @@ def render(res: dict, examples: int = 6) -> str:
     s = res["summary"]
     results = res["results"]
     board = res["board"]
-    real = bool(board.get("grade_fit"))
+    real = bool(board.get("grade_fit") or board.get("grade_model"))
     unit = "estimated V-grades" if real else "model grades"
     st = s["by_status"]
     flagged = s["flagged"] or 1
@@ -260,12 +260,17 @@ def render(res: dict, examples: int = 6) -> str:
         parts.append(f"<tr><td>{_e(name)}</td><td>{_e(_edits_text(x['edits']))}</td><td>{_e('; '.join(x['why']))}</td></tr>")
     parts.append("</table></details>")
     cfg = res.get("settings", {})
-    if real:
+    origin = "Problems are real benchmarks from the MoonBoard 2016 data; hold positions are an approximate 20 cm grid."
+    if real and board.get("grade_model"):
+        grade_note = ("<li>Grades are estimated V-grades from a model fitted on graded problems on this board. It has a "
+                      "problem part (which holds, start and finish) and a body part (what that body's simulated climb "
+                      "needed: path score, hardest move, reach used, jumps). Only the body part differs between bodies, so "
+                      "every gap below comes from the climbing simulation.</li>")
+    elif real:
         fit = board["grade_fit"]
         grade_note = (f"<li>Grades are estimated V-grades: a line fitted from FairReach's path score to the grades climbers "
                       f"gave real problems on this board ({_e(fit.get('note', ''))}). Gaps between bodies use the same line, "
                       "which assumes a body's harder path costs grades the way a harder problem does.</li>")
-        origin = "Problems are real benchmarks from the MoonBoard 2016 data; hold positions are an approximate 20 cm grid."
     else:
         grade_note = ("<li>Grades are FairReach model grades from a simplified body model, not V-grades. "
                       "They compare bodies on the same wall.</li>")

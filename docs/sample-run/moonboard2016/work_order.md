@@ -1,18 +1,21 @@
 # FairReach work order: moonboard-2016
 
-- **MB21492** (fixed and verified): start on G7, add hold G10. Gap on unseen bodies 1.10 → 0.22, reference grade 8.16 → 8.05.
-- **MB25904** (fixed and verified): remove E10, add hold E9. Gap on unseen bodies 0.91 → 0.62, reference grade 7.94 → 7.94.
-- **MB30609** (fixed and verified): start on D8, add foothold F10. Gap on unseen bodies 0.99 → 0.26, reference grade 9.25 → 8.88.
-- **MB53487** (fixed and verified): add hold D8, add hold F8. Gap on unseen bodies 1.19 → 0.46, reference grade 8.41 → 8.18.
-- **MB53544** (fixed and verified): add hold I10, start on I7. Gap on unseen bodies 2.31 → 0.21, reference grade 7.41 → 7.47.
-- **MB62267** (fixed and verified): start on D3. Gap on unseen bodies 1.48 → 0.52, reference grade 7.06 → 7.11.
-- **MB62575** (fixed and verified): add hold D8, start on B7. Gap on unseen bodies 2.28 → 0.48, reference grade 7.83 → 7.56.
-- **MB77712** (fixed and verified): add hold I12, add foothold I9. Gap on unseen bodies 2.17 → 0.16, reference grade 7.97 → 7.74.
-- **MB83988** (fixed and verified): add hold F9, add hold F6. Gap on unseen bodies 0.95 → 0.39, reference grade 6.48 → 6.31.
-- **MB91747** (fixed and verified): add hold H11, add hold H9. Gap on unseen bodies 1.31 → 0.36, reference grade 5.76 → 5.68.
-- **MB191609** (fixed and verified): add hold J13. Gap on unseen bodies 1.40 → 0.12, reference grade 5.40 → 5.10.
-- **MB199290** (fixed and verified): start on J6, add hold I5. Gap on unseen bodies 2.51 → 0.17, reference grade 8.34 → 8.30.
-- **MB201020** (fixed and verified): start on I7, add hold I8. Gap on unseen bodies 2.47 → 0.12, reference grade 6.77 → 6.49.
-- **MB214484** (fixed and verified): add hold D13, add hold F15. Gap on unseen bodies 2.13 → 0.23, reference grade 7.21 → 7.09.
-- **MB281994** (fixed and verified): start on G7, add hold F7. Gap on unseen bodies 2.71 → 0.27, reference grade 7.86 → 7.63.
-- **MB335177** (fixed and verified): start on H7, add foothold I9. Gap on unseen bodies 2.51 → 0.50, reference grade 8.75 → 8.66.
+- **MB20473** (fixed and verified): start on F7, add foothold F5. Gap on unseen bodies 1.03 → 0.12, reference grade 5.07 → 4.85.
+- **MB21492** (fixed and verified): start on D7, add foothold C9. Gap on unseen bodies 1.19 → 0.24, reference grade 8.30 → 8.00.
+- **MB25904** (fixed and verified): add hold F8, remove E10. Gap on unseen bodies 0.99 → 0.71, reference grade 8.88 → 9.12.
+- **MB30609** (fixed and verified): start on B7, add hold D5. Gap on unseen bodies 1.10 → 0.43, reference grade 10.76 → 10.59.
+- **MB48939** (fixed and verified): start on H7, add hold I9. Gap on unseen bodies 1.01 → 0.32, reference grade 7.61 → 7.71.
+- **MB53487** (fixed and verified): add hold A12, add foothold C12. Gap on unseen bodies 1.48 → 0.58, reference grade 9.48 → 9.44.
+- **MB53544** (fixed and verified): add hold G9, start on I7. Gap on unseen bodies 2.37 → 0.38, reference grade 7.29 → 7.42.
+- **MB62267** (fixed and verified): add hold J6, add hold J5. Gap on unseen bodies 1.54 → 0.38, reference grade 7.67 → 7.37.
+- **MB62575** (fixed and verified): add hold D8, start on B7. Gap on unseen bodies 2.33 → 0.50, reference grade 8.90 → 8.62.
+- **MB70284** needs a setter's call: add hold H11 makes it fair but moves the grade by -1.35.
+- **MB77712** (fixed and verified): add hold F8, add hold F10. Gap on unseen bodies 2.19 → 0.15, reference grade 8.30 → 8.13.
+- **MB83988** (fixed and verified): add hold F9, add hold D7. Gap on unseen bodies 1.06 → 0.43, reference grade 7.36 → 7.05.
+- **MB91747** (fixed and verified): add hold H11, add hold G9. Gap on unseen bodies 1.44 → 0.41, reference grade 6.89 → 6.58.
+- **MB191609** (fixed and verified): add hold H13, add foothold H11. Gap on unseen bodies 1.48 → 0.12, reference grade 6.37 → 6.10.
+- **MB199290** (fixed and verified): start on K6, add foothold I5. Gap on unseen bodies 2.58 → 0.18, reference grade 8.52 → 8.29.
+- **MB201020** (fixed and verified): start on I7, add hold I8. Gap on unseen bodies 2.61 → 0.16, reference grade 7.64 → 7.37.
+- **MB214484** (fixed and verified): add foothold D13, add hold F13. Gap on unseen bodies 2.18 → 0.33, reference grade 7.12 → 6.94.
+- **MB281994** (fixed and verified): start on G7, add foothold E7. Gap on unseen bodies 2.89 → 0.31, reference grade 9.94 → 9.70.
+- **MB335177** (fixed and verified): start on G7, add foothold G10. Gap on unseen bodies 2.61 → 0.50, reference grade 9.90 → 10.03.

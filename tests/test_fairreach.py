@@ -51,6 +51,33 @@ class RealBoardTests(unittest.TestCase):
         bt = solve(b, p, REFERENCE)
         self.assertAlmostEqual(bt.grade, 1.0 + 0.5 * 2.0 + 0.1 * bt.score)   # every hold is an edge: grip 2.0
 
+    def test_grade_model_fit_and_body_part(self):
+        from fairreach import grademodel as gm
+        rows = []
+        for i in range(60):
+            score = 10 + i
+            rows.append(([score, 2, 2, 4, 0.5, 0, 0, 3.0, 6], ["hand:A1", "start:A1", "finish:B2"], 0.1 * score))
+        m = gm.fit(rows, lam=0.01, balance=0.0)
+        self.assertAlmostEqual(gm.predict_row(m, rows[10][0], rows[10][1]), 2.0, places=2)
+        b, p = ladder(60)
+        from fairreach.solver import Solver
+        tr = [(gm.body_features(Solver(b, p).solve(body(h))) + gm.problem_features(Solver(b, p)),
+               gm.problem_holds(p), float(h) / 10) for h in range(150, 200, 5)]
+        b.grade_model = gm.fit(tr, lam=1.0, balance=0.0)
+        bt = Solver(b, p).solve(REFERENCE)
+        self.assertIsNotNone(bt.value)
+        self.assertEqual(bt.grade, bt.value)
+
+    def test_personal_check(self):
+        json.loads(web.init_json(5, "moonboard"))
+        d = json.loads(web.personal_json(155, -2))
+        self.assertEqual(d["problems"], len(d["rows"]))
+        first = json.loads(web.init_json(5, "moonboard"))["problems"][0]
+        b = json.loads(web.betas_json(json.dumps(first), 155, -2))
+        self.assertTrue(b["bodies"][-1]["you"])
+        out = json.loads(web.fix_json(json.dumps(first), lambda e: None))     # real-board report renders
+        self.assertIn("estimated V-grades", out["report"])
+
     def test_ols_and_spearman(self):
         from fairreach.calibrate import ols, spearman
         w = ols([[1.0], [2.0], [3.0], [4.0]], [3.0, 5.0, 7.0, 9.0])

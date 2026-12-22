@@ -50,6 +50,8 @@ class Board:
     holds: dict[str, Hold]
     # optional fit from path score to a real grade scale, learned by `fairreach calibrate`
     grade_fit: dict | None = None
+    # optional learned grade model (fairreach.grademodel), also from `fairreach calibrate`
+    grade_model: dict | None = None
 
     def to_dict(self) -> dict:
         holds = []
@@ -62,6 +64,8 @@ class Board:
              "holds": holds}
         if self.grade_fit:
             d["grade_fit"] = self.grade_fit
+        if self.grade_model:
+            d["grade_model"] = self.grade_model
         return d
 
     @classmethod
@@ -72,7 +76,7 @@ class Board:
             if h.kind not in HOLD_TYPES:
                 raise ValueError(f"hold {h.id}: unknown kind {h.kind!r}")
         return cls(d["name"], float(d["angle"]), float(d["width"]), float(d["height"]), holds,
-                   d.get("grade_fit"))
+                   d.get("grade_fit"), d.get("grade_model"))
 
 
 @dataclass

@@ -36,6 +36,11 @@ def main(argv=None) -> int:
     c.add_argument("--out", default="docs/real-board")
     c.add_argument("--seed", type=int, default=1)
 
+    v = sub.add_parser("validate", help="check reach-dependence against setters' problem names")
+    v.add_argument("--data", default="data/moonboard2016")
+    v.add_argument("--board", default="docs/real-board/board.json")
+    v.add_argument("--out", default="docs/real-board/validation.json")
+
     a = sub.add_parser("audit", help="audit and fix a catalogue of problems")
     a.add_argument("--board")
     a.add_argument("--problems")
@@ -79,6 +84,14 @@ def main(argv=None) -> int:
         print(f"wrote {out}/calibration.json, board.json and benchmarks.json ({sum(1 for p in bench if p)} problems)")
         return 0
 
+    if args.cmd == "validate":
+        from .validate import validate
+        res = validate(args.board, str(Path(args.data) / "problems.json"))
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        save_json(args.out, res)
+        print(json.dumps(res, indent=1))
+        return 0
+
     if args.board:
         b = load_board(args.board)
         probs = load_problems(args.problems)
@@ -95,7 +108,7 @@ def main(argv=None) -> int:
         if not bt.ok:
             print(f"{bt.body.name}: cannot finish ({bt.reason})")
             return 1
-        unit = "estimated V" if b.grade_fit else "model grade"
+        unit = "estimated V" if (b.grade_fit or b.grade_model) else "model grade"
         print(f"{bt.body.name}: {unit} {bt.grade:.2f}")
         for m in bt.moves:
             print(f"  {m.frm:>8} -> {m.to:<6} {m.kind:<7} foot {m.foot or '-':<4} reach {m.reach:5.0%}  cost {m.cost:5.1f}")

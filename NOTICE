@@ -8,8 +8,9 @@ licensed under the Apache License, Version 2.0
 Files: data/moonboard2016/holds.json, data/moonboard2016/problems.json,
 docs/real-board/*, docs/sample-run/moonboard2016/*, docs/live/fairreach.zip (real/).
 Changes: converted to JSON; kept only hold positions, hold ratings, problem holds,
-grades, benchmark flags and repeat counts; dropped setter names and all other
-personal fields; hold ratings averaged over both hands.
+grades, benchmark flags, repeat counts and two flags for words in each problem's
+name; dropped problem names, setter names and all other personal fields; hold
+ratings averaged over both hands.
 
 The underlying problems were set by MoonBoard users on moonboard.com.
 MoonBoard is a trademark of Moon Climbing. FairReach is not affiliated with or

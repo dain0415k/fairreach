@@ -14,6 +14,10 @@ main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
 h1{font-size:26px;margin:0 0 4px}p.sub{color:var(--text-secondary);margin:0 0 18px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
 label{font-size:13px;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px}
+input{font:inherit;width:84px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+.bar.you{background:var(--s2)}.brow.you span:first-child{font-weight:600}
+table.mine{width:100%;border-collapse:collapse;font-size:13px}table.mine td,table.mine th{padding:4px 6px;border-bottom:1px solid var(--border);text-align:left}
+table.mine td.n,table.mine th.n{text-align:right;font-variant-numeric:tabular-nums}
 select{font:inherit;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
 button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
 button.primary{background:var(--s1);border-color:var(--s1);color:#fff}button:disabled{opacity:.5;cursor:default}
@@ -41,7 +45,7 @@ iframe{width:100%;height:1300px;border:1px solid var(--border);border-radius:12p
 <body>
 <main>
 <h1>FairReach, live in your browser</h1>
-<p class="sub">Pick a climbing problem, then tap holds to change it. Five climber bodies, 150 to 190 cm, find their own way
+<p class="sub">Type your height to see how each problem treats <i>your</i> body. Pick a climbing problem, then tap holds to change it. Five climber bodies, 150 to 190 cm, find their own way
 up as you edit. The default wall is the MoonBoard 2016 set with real benchmark problems, listed most unfair first;
 grades there are estimated V-grades fitted on real problems. Ask the council to fix it and watch the agents propose hold changes and keep only the ones they can prove.
 Python runs here through WebAssembly (Pyodide); nothing is sent to a server.</p>
@@ -49,11 +53,15 @@ Python runs here through WebAssembly (Pyodide); nothing is sent to a server.</p>
 <div class="row">
   <label>Wall<select id="wall-pick" disabled><option value="moonboard">MoonBoard 2016, real benchmarks</option><option value="test">Generated test wall</option></select></label>
   <label>Problem<select id="prob" disabled><option>loading…</option></select></label>
+  <label>Your height (cm)<input id="h" type="number" min="120" max="215" placeholder="e.g. 158"></label>
+  <label>Ape index (cm)<input id="ape" type="number" min="-20" max="25" value="0"></label>
   <button id="fix" class="primary" disabled>Loading Python…</button>
   <button id="apply" disabled>Use the fix</button>
   <button id="reset" disabled>Reset problem</button>
   <button id="cat" disabled>Audit 12 problems</button>
+  <button id="me" disabled>Check every problem for my body</button>
 </div>
+<div class="panel" id="mine" hidden></div>
 
 <div class="cols">
   <div>
@@ -129,7 +137,8 @@ function toggle(hid) {
   fixed = null; $("apply").disabled = true; refresh();
 }
 
-function refresh() { drawWall(); worker.postMessage({ kind: "betas", id: ++seq, problem: cur }); }
+function you() { const h = parseFloat($("h").value); return isFinite(h) && h >= 120 && h <= 215 ? { height: h, ape: parseFloat($("ape").value) || 0 } : null; }
+function refresh() { drawWall(); const y = you(); worker.postMessage({ kind: "betas", id: ++seq, problem: cur, height: y ? y.height : null, ape: y ? y.ape : null }); }
 
 function showBetas(d) {
   if (d.error) { $("find").textContent = d.error; return; }
@@ -137,9 +146,9 @@ function showBetas(d) {
   const box = $("bodies"); box.innerHTML = "";
   const max = 12;
   for (const b of d.bodies) {
-    const r = document.createElement("div"); r.className = "brow";
+    const r = document.createElement("div"); r.className = "brow" + (b.you ? " you" : "");
     const w = b.ok ? Math.max(2, 100 * Math.min(b.grade, max) / max) : 100;
-    r.innerHTML = `<span>${b.height} cm</span><div><div class="bar ${b.ok ? "" : "x"}" style="width:${w}%"></div></div><span>${b.ok ? (D.unit === "estimated V" ? "V" + b.grade.toFixed(1) : b.grade.toFixed(1)) : "can't finish"}</span>`;
+    r.innerHTML = `<span>${b.you ? "You, " + b.height : b.height} cm</span><div><div class="bar ${b.ok ? (b.you ? "you" : "") : "x"}" style="width:${w}%"></div></div><span>${b.ok ? (D.unit === "estimated V" ? "V" + b.grade.toFixed(1) : b.grade.toFixed(1)) : "can't finish"}</span>`;
     box.appendChild(r);
   }
   $("gap").textContent = d.loss == null ? "· the 170 cm reference can't finish" : `· gap ${d.loss.toFixed(2)} ${D.unit === "estimated V" ? "V-grades" : "grades"} (${d.bias})`;
@@ -155,7 +164,7 @@ function onEvent(ev) {
   else if (ev.type === "problem") { lane("L-climb"); log(`[${ev.n}/${ev.total}] ${ev.problem}: ${ev.status}, gap ${ev.before} → ${ev.after}`); }
 }
 
-function setBusy(b) { busy = b; for (const id of ["fix", "reset", "cat", "prob", "wall-pick"]) $(id).disabled = b; if (b) $("apply").disabled = true; }
+function setBusy(b) { busy = b; for (const id of ["fix", "reset", "cat", "prob", "wall-pick", "me"]) $(id).disabled = b; if (b) $("apply").disabled = true; }
 
 function report(html, name) {
   const f = $("report"); f.hidden = false; f.srcdoc = html;
@@ -180,9 +189,23 @@ worker.onmessage = (m) => {
       if (r.fixed) { fixed = r.fixed; $("apply").disabled = !(r.edits && r.edits.length); }
       if (r.tradeoff) log(`Setter's call: ${edits(r.tradeoff.edits)} would make it fair but moves the grade by ${r.tradeoff.ref_delta}`, "no");
       report(msg.data.report, `fairreach-${cur.name}.html`);
-    } else if (msg.kind === "catalogue") { setBusy(false); lane(""); report(msg.data.report, "fairreach-audit.html"); log(`Audit done: ${msg.data.summary.flagged} of ${msg.data.summary.audited} flagged, ${msg.data.summary.by_status.fixed || 0} fixed`, "ok"); }
+    } else if (msg.kind === "personal") { setBusy(false); showMine(msg.data); }
+    else if (msg.kind === "catalogue") { setBusy(false); lane(""); report(msg.data.report, "fairreach-audit.html"); log(`Audit done: ${msg.data.summary.flagged} of ${msg.data.summary.audited} flagged, ${msg.data.summary.by_status.fixed || 0} fixed`, "ok"); }
   } else if (msg.type === "error") { setBusy(false); log("Error: " + msg.message, "no"); }
 };
+function showMine(d) {
+  const box = $("mine"); box.hidden = false;
+  const u = D.unit === "estimated V" ? "V-grades" : "grades";
+  const fmt = (g) => g == null ? "can't finish" : (g > 0 ? "+" : "") + g.toFixed(1);
+  let html = `<b>${d.body} on ${d.problems} problems</b><p class="note">Against the 170 cm reference climber: ` +
+    `${d.harder_by_1} at least 1 ${u.slice(0, -1)} harder, ${d.easier_by_1} at least 1 easier, ${d.cannot_finish} you cannot finish` +
+    (d.mean_gap == null ? "" : `, ${d.mean_gap > 0 ? "+" : ""}${d.mean_gap.toFixed(2)} on average`) + `. Pick one in the list above to see why.</p>`;
+  html += `<table class="mine"><tr><th>problem</th><th>grade</th><th class="n">reference</th><th class="n">you</th><th class="n">gap</th></tr>`;
+  for (const r of d.rows.slice(0, 12)) html += `<tr><td>${r.problem}</td><td>${r.label}</td><td class="n">${r.ref.toFixed(1)}</td><td class="n">${r.you == null ? "–" : r.you.toFixed(1)}</td><td class="n ${r.gap == null || r.gap >= 1 ? "warn" : ""}">${fmt(r.gap)}</td></tr>`;
+  box.innerHTML = html + "</table>";
+}
+$("me").onclick = () => { const y = you(); if (!y) { $("h").focus(); $("mine").hidden = false; $("mine").innerHTML = "<p class='note'>Type your height first (120 to 215 cm).</p>"; return; } setBusy(true); worker.postMessage({ kind: "personal", id: ++seq, height: y.height, ape: y.ape }); };
+$("h").onchange = $("ape").onchange = () => { if (!busy) refresh(); };
 $("prob").onchange = pick;
 $("wall-pick").onchange = () => { setBusy(true); $("log").innerHTML = ""; worker.postMessage({ kind: "wall", id: ++seq, wall: $("wall-pick").value }); };
 $("reset").onclick = () => { cur = clone(original); fixed = null; $("apply").disabled = true; refresh(); };

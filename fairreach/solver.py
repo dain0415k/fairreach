@@ -44,9 +44,12 @@ class Beta:
     score: float = math.inf       # sqrt(sum of squared move costs)
     reason: str = ""
     fit: dict | None = None       # the board's calibration, if it has one
+    value: float | None = None    # grade from the board's learned grade model, if it has one
 
     @property
     def grade(self) -> float:
+        if self.value is not None:
+            return self.value
         return grade(self.score, self.fit)
 
     @property
@@ -92,6 +95,11 @@ class Solver:
         self.mean_grip = sum(h.cost for h in self.hands) / len(self.hands)
         f = board.grade_fit
         self.fit = None if not f else {"a": f["a"] + f.get("c", 0.0) * self.mean_grip, "b": f["b"]}
+        self.model = None
+        if board.grade_model:
+            from .grademodel import GradeModel
+            self.model = GradeModel(board.grade_model)
+            self._problem_term = self.model.problem_term(self)
         hidx = {h.id: i for i, h in enumerate(self.hands)}
         self._hand_of_foot = [hidx.get(fh.id, -1) for fh in self.feet]
         self._dhh = [[_d(a, b) for b in self.hands] for a in self.hands]
@@ -237,7 +245,10 @@ class Solver:
             cur, mv = prev[cur]
             moves.append(mv)
         moves.reverse()
-        return Beta(body, True, [first] + moves, math.sqrt(dist[goal]), fit=self.fit)
+        bt = Beta(body, True, [first] + moves, math.sqrt(dist[goal]), fit=self.fit)
+        if self.model is not None:
+            bt.value = self._problem_term + self.model.body_term(bt)
+        return bt
 
 
 def solve(board: Board, problem: Problem, body: Body) -> Beta:

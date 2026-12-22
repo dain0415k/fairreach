@@ -5,7 +5,8 @@
 Source: github.com/jrchang612/MoonBoardRNN (Apache-2.0), files pinned by SHA-256. The scrape is a
 Python pickle; it is read with an unpickler that refuses to build any object other than plain
 lists, dicts, strings and numbers, so nothing in the file can run code. Personal fields (setter
-names, cities, profile links) are dropped and never written.
+names, cities, profile links) are dropped and never written. Problem names are not kept either; only
+two flags say whether a name uses a reach word or a "short" word (lists below).
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import io
 import json
 import os
 import pickle
+import re
 import sys
 import urllib.request
 
@@ -25,6 +27,18 @@ FILES = {
     "moonGen_scrape_2016_final": "19c5322b6d0d446ac63d1291268ff4eb800687dec0df4c3bc63404e3080318ec",
 }
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "moonboard2016")
+
+
+# Words in a problem's name (from its moonboard.com address) that say it is about reach, or about
+# being short. Fixed before any result was looked at; used only by `fairreach validate`.
+REACH_WORDS = {"reach", "reachy", "reachey", "tall", "span", "wingspan", "stretch", "stretchy", "lanky", "ape",
+               "giraffe", "long", "dyno", "jump", "huck", "leap", "lunge", "rangy", "limbs", "arms"}
+SHORT_WORDS = {"short", "shorty", "shortie", "small", "tiny", "midget", "hobbit", "compact"}
+
+
+def name_words(url: str) -> set[str]:
+    m = re.search(r"/Problems/View/\d+/([^/?#]+)", url or "")
+    return set(m.group(1).lower().split("-")) if m else set()
 
 
 class PlainUnpickler(pickle.Unpickler):
@@ -66,8 +80,10 @@ def main(argv=None) -> None:
             continue
         if not p["is_benchmark"] and (p["repeats"] or 0) < 5:
             continue          # keep problems other climbers have repeated, so the grade means something
+        words = name_words(p.get("url", ""))
         problems.append({"id": int(pid), "grade": p["grade"], "benchmark": bool(p["is_benchmark"]),
                          "repeats": int(p["repeats"] or 0),
+                         "name_reach": bool(words & REACH_WORDS), "name_short": bool(words & SHORT_WORDS),
                          "start": p["start"], "mid": p["mid"], "end": p["end"]})
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "holds.json"), "w") as f:

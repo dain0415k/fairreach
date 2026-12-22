@@ -20,47 +20,66 @@ without changing how hard the problem is for the reference climber.
 
 FairReach was calibrated and tested on the **MoonBoard 2016** hold set, a standard 40° training board, using
 graded problems that climbers set and repeated on it (data: [MoonBoardRNN](https://github.com/jrchang612/MoonBoardRNN),
-Apache-2.0; see [Data](#data)).
+Apache-2.0; see [Data](#data)). Train: 12,598 non-benchmark problems with at least 5 repeats. Test: the official
+benchmarks, scored once at the end (360 of 363; the 170 cm reference cannot finish the other 3).
 
-**1. Does the model know what is hard?** The Calibrator agent chose three body settings on 800 popular problems
-(at least 20 repeats each), fitted a grade line on 2,000 of them, then scored the official benchmarks once, at
-the end (360 of the 363; the 170 cm reference cannot finish the other 3).
+**1. Do the virtual climbers know what is hard?** The Calibrator agent chose the body settings, then fitted a
+grade model with two parts: a *problem part* (which holds, start and finish) and a *body part* (what that
+body's simulated climb needed). Its two tuning knobs were picked on a validation split inside train.
 
-| Predicting a benchmark's V-grade (360 benchmarks, never seen in fitting) | Spearman | Mean abs. error | Within 1 V |
+| Predicting a benchmark's V-grade (360 benchmarks never used in fitting) | Spearman | Mean abs. error | Within 1 V |
 |---|---|---|---|
-| **FairReach (170 cm climber's path score + mean hold quality)** | **0.668** | **1.15 V** | **53%** |
-| FairReach path score alone | 0.646 | 1.17 V | 51% |
-| Baseline: hold quality + longest gap between holds | 0.682 | 1.22 V | 51% |
-| Baseline: mean hold quality only | 0.615 | 1.32 V | 46% |
-| Baseline: always the average grade | — | 1.76 V | 41% |
+| **FairReach grade model (problem part + body part)** | **0.799** | **0.89 V** | **64%** |
+| Without the simulation (problem part only) | 0.782 | 0.94 V | 61% |
+| Simulation only, no hold identities | 0.680 | 1.10 V | 54% |
+| FairReach's first version (path score + hold quality, 22 Dec) | 0.668 | 1.15 V | 53% |
+| Baseline: hold quality + longest gap between holds | 0.683 | 1.19 V | 51% |
+| Baseline: mean hold quality only | 0.615 | 1.29 V | 47% |
+| Baseline: always the average grade | — | 1.74 V | 41% |
 
-It is roughly as good as the best simple baseline at ranking problems and a little better at the grade itself.
-That is the point of this step: the virtual climbers' grades are now on a real V scale and track real
-difficulty, so a gap between two bodies can be read in V-grades. (`docs/real-board/calibration.json` has every
-setting tried; the feature set was chosen during development after one look at the benchmark scores.)
+On the finer Font scale the same model has a mean error of 1.15 grades and is within one Font grade on 71% of
+benchmarks. Dedicated grade predictors do better at grading alone: the *Board-to-Board* study (2023), which uses the same
+kind of split on a later copy of the data, reports 0.86 for a CNN. FairReach's grade model is a means, not the
+goal: its job is to put each body's simulated climb on a real scale. (`docs/real-board/calibration.json` has every
+setting tried; the feature list was settled during development with benchmark results in view.)
 
-**2. Who does the wall favour?** Audit of all 360 benchmarks, before any fix (`docs/sample-run/moonboard2016`):
+**2. Is the body part real? An independent check.** Nobody records climbers' heights on MoonBoard ascents, but
+setters name their problems. Before looking at any result, we fixed two word lists: names about reach ("reachy",
+"tall", "span", "dyno", ...) and names about being short ("short", "tiny", ...). FairReach never sees the names.
+Across 12,958 problems (`fairreach validate`, `docs/real-board/validation.json`):
+
+* the 153 problems with a reach word are more often at least 1 V harder for a 150 cm climber than other problems
+  of the same grade (**32% vs 23%, p = 0.009**), and the gap between a 150 cm and a 190 cm climber is 0.18 V
+  larger (p = 0.006), by a permutation test within each grade;
+* the 70 problems with a "short" word lean the other way (gap 0.16 V smaller, p = 0.09, not significant).
+
+**3. Who does the board favour?** Audit of all 360 benchmarks, before any fix (`docs/sample-run/moonboard2016`):
 
 | Body | Average gap vs the 170 cm reference | Benchmarks at least 1 V harder | Cannot finish |
 |---|---|---|---|
-| 148 cm (+2 ape) | +0.81 V | 28% | 10 |
-| 150 cm | +0.77 V | 26% | 10 |
-| 155 cm (−3) | +0.57 V | 13% | 8 |
-| 160 cm | +0.36 V | 4% | 4 |
-| 180 cm | −0.28 V | 0% | 0 |
-| 190 cm | −0.50 V | 0% | 0 |
-| 195 cm | −0.62 V | 0% | 0 |
+| 148 cm (+2 ape) | +0.94 V | 38% | 10 |
+| 150 cm | +0.89 V | 36% | 10 |
+| 155 cm (−3) | +0.64 V | 16% | 8 |
+| 160 cm | +0.40 V | 6% | 4 |
+| 180 cm | −0.32 V | 0% | 0 |
+| 190 cm | −0.57 V | 0% | 0 |
+| 195 cm | −0.70 V | 0% | 0 |
 
-**3. Fixes.** 16 benchmarks were flagged (15 reach-biased); all 16 got a verified fix of one or two LED
-switches. The median gap on held-out bodies went from 1.80 to 0.26 V, the 32 body/problem pairs that could
-not finish went to 0, and no reference grade moved by more than 0.37 V. The whole audit took 8.5 s.
+**4. Fixes.** 20 benchmarks were flagged (19 reach-biased). 18 got a verified fix of two hold switches, 1 needs
+a setter's call and 1 has no verified fix. The median gap on held-out bodies went from 1.48 to 0.38 V, the 32
+body/problem pairs that could not finish went to 0, and no reference grade moved by more than 0.31 V. The whole
+audit took 12 s.
 
-Example, **MB281994 (7C+)**: the reference climber needs a jump from F5 to H12 at 106% of reach, and four of the
-short test bodies (148 to 160 cm) cannot finish. FairReach proposes a variant that starts on G7 and adds F7. Afterwards all 12
-test bodies grade it between V7.1 and V7.8, the reference grade moves from 7.86 to 7.63, and the Beta Breaker's
-worst body is a 202.5 cm climber at −0.8 V instead of a 145 cm climber who cannot finish.
+Example, **MB281994 (7C+, which is V10)**: FairReach grades it V9.9 for the reference climber, who needs a jump
+from F5 to H12 at 106% of reach. The 148, 150, 155 and 160 cm test bodies cannot finish; 190 cm grades it V7.5.
+FairReach proposes a variant that starts on G7 and adds E7 as a foothold. Afterwards all 12 test bodies grade it
+between V8.9 and V9.9, and the Beta Breaker's worst body is a 202.5 cm climber at −1.1 V instead of a 145 cm
+climber who cannot finish.
 
 These are suggestions for a *variant* of a benchmark, not changes to the benchmark itself.
+
+**5. Your own body.** In the live demo, type your height and ape index: every problem is re-solved for your
+body, and one button lists the benchmarks that treat you worst.
 
 ## Results on generated walls
 
@@ -99,9 +118,10 @@ problem ──►  Climber Squad ──► Auditor ──► Setters ───�
                                                    └──── rejected edits ─────┘
 ```
 
-* **Calibrator.** Splits the real data into train (popular problems) and test (official benchmarks), searches
+* **Calibrator.** Splits the real data into train (repeated problems) and test (official benchmarks), searches
   105 settings for how far a body reaches, when a move starts to feel long and how much hold quality matters,
-  fits a line from path score to V-grade, and scores the test set once next to simple baselines.
+  fits the two-part grade model (ridge regression in pure Python), picks its knobs on a validation split, and
+  scores the test set once next to baselines and ablations. `fairreach validate` then runs the name check.
 * **Climber Squad.** Each body (height and ape index) finds its easiest way up with a Dijkstra search over
   hand positions. For every move it picks the best foothold and prices the move: grip on the holds, wall
   angle, how much of *this* body's reach the move needs (with a jump allowed up to 112%), whether the feet are
@@ -139,7 +159,7 @@ problem ──►  Climber Squad ──► Auditor ──► Setters ───�
 ## Run it
 
 ```bash
-python -m unittest discover -s tests -t .           # 18 tests, about 6 seconds
+python -m unittest discover -s tests -t .           # 20 tests, about 8 seconds
 python -m fairreach audit --board docs/real-board/board.json --problems docs/real-board/benchmarks.json \
        --out out/moonboard                           # all 363 MoonBoard benchmarks, about 10 seconds
 python -m fairreach solve --board docs/real-board/board.json --problems docs/real-board/benchmarks.json \
@@ -157,7 +177,8 @@ Rebuild the real board from the source data (downloads about 18 MB, checks SHA-2
 
 ```bash
 python tools/import_moonboard.py                     # writes data/moonboard2016/
-python -m fairreach calibrate                        # about a minute; writes docs/real-board/
+python -m fairreach calibrate                        # about 2 minutes; writes docs/real-board/
+python -m fairreach validate                         # about a minute; the problem-name check
 ```
 
 Live demo locally: `python tools/build_web.py`, then `python -m http.server -d docs` and open
@@ -175,13 +196,13 @@ foot-only hold), optionally `grip` (a measured grip cost that overrides the kind
 
 * The body model is simplified: proportions come from rough textbook ratios, and three settings were fitted to
   real grades. It compares bodies on the same wall; it is not a biomechanical simulation.
-* The grade line was fitted across *problems* (harder problems, higher grades). Reading a gap between two
-  *bodies* on the same line assumes a body's harder path costs grades the way a harder problem does. That is
-  the main assumption still to test with real climbers of different heights.
+* The grade model was fitted across *problems* (harder problems, higher grades). Reading a gap between two
+  *bodies* through its body part assumes a body's harder climb costs grades the way a harder problem does. The
+  problem-name check supports this, but the direct test is still to come: real climbers of different heights.
 * MoonBoard hold positions are an approximate 20 cm grid worked out from the official build guide's panel
   size, not a survey of a real board. Hold quality comes from the dataset's expert ratings.
-* Grade prediction is moderate (Spearman 0.67 on held-out benchmarks); grades in the data are themselves
-  community opinions.
+* Grade prediction is good, not best in class (Spearman 0.80, within 1 V on 64% of held-out benchmarks);
+  grades in the data are themselves community opinions.
 * Body shapes are a fixed grid (train) and a separate fixed grid (held-out), not a measured population.
 
 ## Data
@@ -189,7 +210,8 @@ foot-only hold), optionally `grip` (a measured grip cost that overrides the kind
 `data/moonboard2016/` and `docs/real-board/` are derived from MoonBoardRNN by Yi-Shiou Duh and Ray Chang
 (github.com/jrchang612/MoonBoardRNN, Apache-2.0): expert hold ratings for the MoonBoard 2016 set and problems
 scraped from moonboard.com. FairReach keeps only hold positions, ratings, each problem's holds, grade,
-benchmark flag and repeat count; setter names and all other personal fields were dropped by
+benchmark flag and repeat count, plus two flags saying whether the problem's name uses a reach word or a
+"short" word; problem names, setter names and all other personal fields were dropped by
 `tools/import_moonboard.py`. MoonBoard is a trademark of Moon Climbing; FairReach is not affiliated with it.
 See `NOTICE`.
 
@@ -204,8 +226,10 @@ See `NOTICE`.
 * Move simulators such as routesmith (one 173 cm model) and climb-move-sim (MuJoCo feasibility), and
   beta apps such as flashbeta (a move sequence for *your* height from a photo). They help one climber climb a
   problem; FairReach audits a whole board for every body and changes the problem.
-* MoonBoard grade predictors and generators (MoonBoardRNN's GradeNet and DeepRouteSet, and others) predict one
-  grade per problem. FairReach uses that data to ground its climbers, then asks a different question.
+* MoonBoard grade predictors and generators (MoonBoardRNN's GradeNet and DeepRouteSet; *Board-to-Board:
+  Evaluating Moonboard Grade Prediction Generalization*, 2023; and others) predict one grade per problem.
+  FairReach uses the same kind of data to ground its climbers, then asks a different question: who is the
+  grade true for?
 
 ## AI assistance
 

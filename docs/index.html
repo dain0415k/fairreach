@@ -17,9 +17,10 @@ a.card:hover{border-color:var(--s1)}a.card b{display:block;font-size:17px}a.card
 <p class="sub">A council of AI agents that checks whether climbing-wall problems are fair for short and tall climbers,
 and switches holds on or off until they are, keeping only changes that hold up on bodies it never trained on.
 Calibrated on real MoonBoard grades.</p>
-<a class="card" href="live/"><b>Live demo</b><span>Pick a real MoonBoard benchmark, edit it and run the council in your browser (Python via WebAssembly, no server).</span></a>
-<a class="card" href="sample-run/moonboard2016/report.html"><b>Report: MoonBoard 2016, 363 real benchmarks</b><span>Who the board favours, and 16 verified fixes. Grades are V-grades fitted on real problems.</span></a>
-<a class="card" href="real-board/calibration.json"><b>Calibration: model vs real grades</b><span>Every setting tried, the fitted line, and the held-out test against baselines.</span></a>
+<a class="card" href="live/"><b>Live demo</b><span>Type your height, pick a real MoonBoard benchmark, edit it and run the council in your browser (Python via WebAssembly, no server).</span></a>
+<a class="card" href="sample-run/moonboard2016/report.html"><b>Report: MoonBoard 2016, 363 real benchmarks</b><span>Who the board favours, and 18 verified fixes. Grades are V-grades from a model tested on held-out benchmarks.</span></a>
+<a class="card" href="real-board/calibration.json"><b>Calibration: model vs real grades</b><span>Within 1 V on 64% of 360 held-out benchmarks; every setting, ablation and baseline.</span></a>
+<a class="card" href="real-board/validation.json"><b>Independent check: problem names</b><span>Problems named for reach are harder for short climbers than others of the same grade (p = 0.009).</span></a>
 <a class="card" href="sample-run/wall30/report.html"><b>Report: 30° test wall, 120 problems</b><span>Generated stress test, including cramped starts.</span></a>
 <a class="card" href="sample-run/wall45/report.html"><b>Report: 45° test wall, 80 problems</b><span>Same council on a steeper wall.</span></a>
 </main></body></html>

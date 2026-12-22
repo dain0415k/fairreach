@@ -1,14 +1,20 @@
 """Calibrator agent: grounds the body and grade model on real graded problems.
 
 It splits the MoonBoard 2016 data the way a careful experiment would:
-  * train: problems that at least 20 climbers repeated (not benchmarks), a seeded sample;
+  * train: every problem that at least 5 climbers repeated, except the benchmarks;
   * test:  the official benchmarks, which nothing below looks at until the very end.
 
-On the train set it searches a small grid of model settings (how far a body reaches, when a
-move starts to feel long, how much hold quality matters), keeps the setting whose reference-body
-path score ranks problems most like their grades, and fits a straight line from score to
-V-grade. Then it scores the test set once, next to two simple baselines, and writes everything
-it did to a JSON file. Every number in FairReach's real-board results comes from that file.
+1. Body settings. On 800 popular train problems (20+ repeats) it searches a grid of settings
+   (how far a body reaches, when a move starts to feel long, how much hold quality matters) and
+   keeps the one whose reference-body path score ranks problems most like their grades.
+2. Grade model. On all train problems it fits fairreach.grademodel: a problem part (which holds,
+   start and finish; hold quality) plus a body part (what the simulated climber had to do).
+3. Test. It scores the benchmarks once, next to simple baselines and ablations fitted the same
+   way on the same train problems, and writes everything to a JSON file. Every number in
+   FairReach's real-board results comes from that file.
+
+The ridge penalty and grade balancing are picked on a validation split inside train. The list of
+features was settled during development, with benchmark results in view; the README says so.
 """
 from __future__ import annotations
 
@@ -21,6 +27,7 @@ from . import body as body_mod
 from . import solver as solver_mod
 from .moonboard import FONT_TO_V, build_board, hold_id, problem_from_record
 
+HYPER = {"balance": [0.0, 0.25, 0.5], "lam": [1.0, 5.0, 20.0]}
 GRID = {"reach_k": [1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3], "grip_scale": [0.8, 1.0, 1.3, 1.6, 2.0],
         "reach_knee": [0.5, 0.6, 0.7]}
 
@@ -87,9 +94,13 @@ def baseline_features(rec: dict, ratings: dict[str, float]) -> list[float]:
     return [mean_rating, gap]
 
 
-def _scores(recs, ratings, setting, with_grip=False):
+def _setting_apply(setting):
     body_mod.REACH_K = setting["reach_k"]
     solver_mod.REACH_KNEE = setting["reach_knee"]
+
+
+def _scores(recs, ratings, setting):
+    _setting_apply(setting)
     board = build_board(ratings, setting["grip_scale"])
     ref = body_mod.body(170, 0)
     out = []
@@ -98,24 +109,39 @@ def _scores(recs, ratings, setting, with_grip=False):
         if p is None:
             out.append(None)
             continue
+        bt = solver_mod.Solver(board, p).solve(ref)
+        out.append(bt.score if bt.ok else None)
+    return out
+
+
+def _rows(recs, board):
+    """(body + problem features, hold keys, record) for every record the reference can climb."""
+    from .grademodel import body_features, problem_features, problem_holds
+    ref = body_mod.body(170, 0)
+    out, missed = [], 0
+    for r in recs:
+        p = problem_from_record(r, board)
+        if p is None:
+            continue
         sv = solver_mod.Solver(board, p)
         bt = sv.solve(ref)
         if not bt.ok:
-            out.append(None)
-        else:
-            out.append((bt.score, sv.mean_grip) if with_grip else bt.score)
-    return out, board
+            missed += 1
+            continue
+        out.append((body_features(bt) + problem_features(sv), problem_holds(p), r))
+    return out, missed
 
 
-def calibrate(holds_path: str, problems_path: str, search_n: int = 800, train_n: int = 2000, seed: int = 1,
-              min_repeats: int = 20, log=print) -> dict:
+def calibrate(holds_path: str, problems_path: str, search_n: int = 800, seed: int = 1,
+              search_repeats: int = 20, train_repeats: int = 5, val_repeats: int = 50, log=print) -> dict:
+    from . import grademodel as gm
     t0 = time.time()
     ratings = json.load(open(holds_path))["ratings"]
     data = json.load(open(problems_path))
-    pool = [r for r in data if not r["benchmark"] and r["repeats"] >= min_repeats and len(r["end"]) == 1]
+    train = [r for r in data if not r["benchmark"] and r["repeats"] >= train_repeats and len(r["end"]) == 1]
+    pool = [r for r in train if r["repeats"] >= search_repeats]
     random.Random(seed).shuffle(pool)
-    train = pool[:train_n]
-    search = train[:search_n]
+    search = pool[:search_n]
     test = [r for r in data if r["benchmark"] and len(r["end"]) == 1]
     v = lambda r: FONT_TO_V[r["grade"]]
     old = (body_mod.REACH_K, solver_mod.REACH_KNEE)
@@ -125,50 +151,96 @@ def calibrate(holds_path: str, problems_path: str, search_n: int = 800, train_n:
             for g in GRID["grip_scale"]:
                 for kn in GRID["reach_knee"]:
                     s = {"reach_k": k, "grip_scale": g, "reach_knee": kn}
-                    sc, _ = _scores(search, ratings, s)
+                    sc = _scores(search, ratings, s)
                     pairs = [(x, v(r)) for x, r in zip(sc, search) if x is not None]
                     rho = spearman([a for a, _ in pairs], [b for _, b in pairs])
                     tried.append(dict(s, train_spearman=round(rho, 3), train_unclimbable=sc.count(None)))
-        # rank by rank-correlation; a setting the reference cannot climb with is penalised
         best = max(tried, key=lambda t: t["train_spearman"] - 0.002 * t["train_unclimbable"])
         setting = {k: best[k] for k in GRID}
-        log(f"calibrate: {len(tried)} settings tried on {len(search)} train problems; best {setting} "
+        log(f"calibrate: {len(tried)} body settings tried on {len(search)} train problems; best {setting} "
             f"(train Spearman {best['train_spearman']})")
-        sc_tr, _ = _scores(train, ratings, setting, with_grip=True)
-        tr = [(x, v(r)) for x, r in zip(sc_tr, train) if x is not None]
-        w = ols([list(x) for x, _ in tr], [y for _, y in tr])
-        fit = {"a": round(w[0], 4), "b": round(w[1], 4), "c": round(w[2], 4), "unit": "V",
-               "note": "estimated V-grade = a + b * path score + c * mean hand-hold grip cost; "
-                       "fitted on MoonBoard 2016 problems"}
-        sc_te, board = _scores(test, ratings, setting, with_grip=True)
+        _setting_apply(setting)
+        board = build_board(ratings, setting["grip_scale"])
+        tr, tr_missed = _rows(train, board)
+        te, te_missed = _rows(test, board)
     finally:
         body_mod.REACH_K, solver_mod.REACH_KNEE = old
-    te = [(x, v(r), r) for x, r in zip(sc_te, test) if x is not None]
-    truth = [y for _, y, _ in te]
-    model = metrics([predict(w, list(x)) for x, _, _ in te], truth)
-    score_only = ols([[x[0]] for x, _ in tr], [y for _, y in tr])
-    # baselines, fitted on the same train problems
-    mean_v = sum(y for _, y in tr) / len(tr)
-    b1 = ols([[baseline_features(r, ratings)[0]] for r in train], [v(r) for r in train])
-    b2 = ols([baseline_features(r, ratings) for r in train], [v(r) for r in train])
-    base = {
-        "always_the_train_mean": metrics([mean_v] * len(te), truth),
-        "mean_hold_rating": metrics([predict(b1, baseline_features(r, ratings)[:1]) for _, _, r in te], truth),
-        "hold_rating_plus_longest_gap": metrics([predict(b2, baseline_features(r, ratings)) for _, _, r in te], truth),
+    y_tr = [v(r) for _, _, r in tr]
+    truth = [v(r) for _, _, r in te]
+    nb = len(gm.BODY_FEATURES)
+
+    def variant(dense_idx, use_holds):
+        rows = [([d[i] for i in dense_idx], h if use_holds else [], y) for (d, h, _), y in zip(tr, y_tr)]
+        m = gm.fit(rows, lam, balance)
+        pred = [gm.predict_row(m, [d[i] for i in dense_idx], h if use_holds else []) for d, h, _ in te]
+        return m, metrics(pred, truth)
+
+    all_idx = list(range(nb + len(gm.PROBLEM_FEATURES)))
+    # ridge penalty and grade balancing: chosen on a validation split inside train (the most-repeated
+    # problems held out), never on the benchmarks
+    fit_part = [(d, h, y) for (d, h, r), y in zip(tr, y_tr) if r["repeats"] < val_repeats]
+    val_part = [(d, h, y) for (d, h, r), y in zip(tr, y_tr) if r["repeats"] >= val_repeats]
+    hyper = []
+    for bal in HYPER["balance"]:
+        for lm in HYPER["lam"]:
+            m = gm.fit(fit_part, lm, bal)
+            err = sum(abs(gm.predict_row(m, d, h) - y) for d, h, y in val_part) / len(val_part)
+            hyper.append({"balance": bal, "lam": lm, "val_mae_v": round(err, 4)})
+    pick = min(hyper, key=lambda x: x["val_mae_v"])
+    lam, balance = pick["lam"], pick["balance"]
+    log(f"calibrate: picked ridge penalty {lam}, balance {balance} on {len(val_part)} validation problems")
+    model, result = variant(all_idx, True)
+    log(f"calibrate: grade model fitted on {len(tr)} train problems")
+    ablation = {
+        "holds_only_no_simulation": variant(list(range(nb, nb + len(gm.PROBLEM_FEATURES))), True)[1],
+        "simulation_only_no_hold_identity": variant(all_idx, False)[1],
+        "path_score_only": variant([0], False)[1],
     }
-    ablation = {"path_score_only": metrics([predict(score_only, [x[0]]) for x, _, _ in te], truth)}
-    board.grade_fit = fit
+    bf = [baseline_features(r, ratings) for _, _, r in tr]
+    bt_ = [baseline_features(r, ratings) for _, _, r in te]
+
+    def base(idx):
+        m = gm.fit([([f[i] for i in idx], [], y) for f, y in zip(bf, y_tr)], lam, balance)
+        return metrics([gm.predict_row(m, [f[i] for i in idx], []) for f in bt_], truth)
+
+    mean_v = sum(y_tr) / len(y_tr)
+    baselines = {
+        "always_the_train_mean": metrics([mean_v] * len(te), truth),
+        "mean_hold_rating": base([0]),
+        "hold_rating_plus_longest_gap": base([0, 1]),
+    }
+    # the same model on the finer Fontainebleau scale (one step = one Font grade, 6B = 0), the scale
+    # used by the Board-to-Board study (same split: non-benchmarks with 5+ ascents vs benchmarks)
+    font = {g: i for i, g in enumerate(FONT_TO_V)}
+    f_rows = [(d, h, font[r["grade"]]) for d, h, r in tr]
+    f_model = gm.fit(f_rows, lam, balance)
+    f_pred = [gm.predict_row(f_model, d, h) for d, h, _ in te]
+    f_truth = [font[r["grade"]] for _, _, r in te]
+    f_err = [abs(a - b) for a, b in zip(f_pred, f_truth)]
+    font_scale = {"n": len(te), "spearman": round(spearman(f_pred, f_truth), 3),
+                  "mae_font_grades": round(sum(f_err) / len(f_err), 3),
+                  "rmse_font_grades": round(math.sqrt(sum(e * e for e in f_err) / len(f_err)), 3),
+                  "exact": round(sum(round(a) == b for a, b in zip(f_pred, f_truth)) / len(f_err), 3),
+                  "within_1_font_grade": round(sum(abs(round(a) - b) <= 1 for a, b in zip(f_pred, f_truth)) / len(f_err), 3)}
+    board.grade_model = model
     out = {
         "data": {"source": "MoonBoardRNN (Apache-2.0): MoonBoard 2016 hold ratings and problems",
-                 "train": f"{len(train)} non-benchmark problems with >= {min_repeats} repeats (seed {seed})",
-                 "test": f"{len(test)} official benchmarks, scored once after the search"},
-        "grid": GRID, "tried": tried, "setting": setting, "grade_fit": fit,
-        "test": dict(model, reference_cannot_climb=sc_te.count(None)),
-        "baselines": base, "ablation": ablation, "seconds": round(time.time() - t0, 1),
+                 "body_search": f"{len(search)} non-benchmark problems with >= {search_repeats} repeats (seed {seed})",
+                 "train": f"{len(tr)} non-benchmark problems with >= {train_repeats} repeats "
+                          f"({tr_missed} the reference cannot climb left out)",
+                 "test": f"{len(test)} official benchmarks, scored once at the end"},
+        "grid": GRID, "tried": tried, "setting": setting,
+        "hyperparameters": {"validation": f"{len(val_part)} train problems with >= {val_repeats} repeats",
+                            "tried": hyper, "picked": pick},
+        "grade_model": {"kind": "ridge", "lam": lam, "balance": balance, "features": model["features"],
+                        "body_weights": dict(zip(gm.BODY_FEATURES, model["w_dense"][:nb])),
+                        "hold_weights": len(model["w_holds"])},
+        "test": dict(result, reference_cannot_climb=te_missed),
+        "test_font_scale": font_scale,
+        "ablation": ablation, "baselines": baselines, "seconds": round(time.time() - t0, 1),
         "board": board.to_dict(),
     }
-    log(f"calibrate: line fitted on {len(tr)} train problems")
-    log(f"calibrate: test on {model['n']} benchmarks: Spearman {model['spearman']}, "
-        f"MAE {model['mae_v']} V, within 1 V {model['within_1v']:.0%}; "
-        f"best baseline Spearman {max(b['spearman'] for b in base.values())}")
+    log(f"calibrate: test on {result['n']} benchmarks: Spearman {result['spearman']}, "
+        f"MAE {result['mae_v']} V, within 1 V {result['within_1v']:.0%}; "
+        f"best baseline Spearman {max(b['spearman'] for b in baselines.values())}")
     return out

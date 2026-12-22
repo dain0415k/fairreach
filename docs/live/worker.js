@@ -12,12 +12,13 @@ const ready = (async () => {
 
 onmessage = async (msg) => {
   await ready;
-  const { kind, id, problem, n, wall } = msg.data;
+  const { kind, id, problem, n, wall, height, ape } = msg.data;
   const emit = (s) => postMessage({ type: "event", id, event: JSON.parse(s) });
   try {
     let out;
     if (kind === "wall") out = web.init_json(40, wall);
-    else if (kind === "betas") out = web.betas_json(JSON.stringify(problem));
+    else if (kind === "betas") out = web.betas_json(JSON.stringify(problem), height ?? null, ape ?? null);
+    else if (kind === "personal") out = web.personal_json(height, ape);
     else if (kind === "fix") out = web.fix_json(JSON.stringify(problem), emit);
     else if (kind === "catalogue") out = web.catalogue_json(n, emit);
     postMessage({ type: "done", kind, id, data: JSON.parse(out) });

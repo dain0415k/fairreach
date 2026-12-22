@@ -15,7 +15,11 @@ jobs:
       - name: Re-run the calibration and check it matches the saved numbers
         run: |
           python -m fairreach calibrate --out out/real-board
-          python -c "import json; a=json.load(open('out/real-board/calibration.json')); b=json.load(open('docs/real-board/calibration.json')); assert a['test']==b['test'] and a['grade_fit']==b['grade_fit'], (a['test'], b['test']); print('calibration reproduced:', a['test'])"
+          python -c "import json; a=json.load(open('out/real-board/calibration.json')); b=json.load(open('docs/real-board/calibration.json')); assert a['test']==b['test'] and a['grade_model']==b['grade_model'], (a['test'], b['test']); print('calibration reproduced:', a['test'])"
+      - name: Re-run the problem-name check and compare
+        run: |
+          python -m fairreach validate --out out/validation.json > /dev/null
+          python -c "import json; a=json.load(open('out/validation.json')); b=json.load(open('docs/real-board/validation.json')); assert a==b; print('validation reproduced:', a['reach_named'])"
       - uses: actions/upload-artifact@v4
         with:
           name: fairreach-reports
