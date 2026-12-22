@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FairReach: is this climb fair for every body?</title>
+<style>
+:root{color-scheme:light;--surface-1:#fff;--surface-2:#f6f6f4;--text-primary:#191919;--text-secondary:#666;--border:#e2e2de;--s1:#257de0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface-1:#191919;--surface-2:#222;--text-primary:#efefef;--text-secondary:#9c9c9c;--border:#333;--s1:#338ced}}
+body{margin:0;background:var(--surface-1);color:var(--text-primary);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}h1{font-size:30px;margin:0 0 6px}p.sub{color:var(--text-secondary);margin:0 0 24px}
+a.card{display:block;background:var(--surface-2);border-radius:12px;padding:14px 16px;margin:10px 0;color:inherit;text-decoration:none;border:1px solid var(--border)}
+a.card:hover{border-color:var(--s1)}a.card b{display:block;font-size:17px}a.card span{color:var(--text-secondary);font-size:14px}
+</style>
+</head>
+<body><main>
+<h1>FairReach</h1>
+<p class="sub">A council of AI agents that checks whether climbing-wall problems are fair for short and tall climbers,
+and switches holds on or off until they are, keeping only changes that hold up on bodies it never trained on.
+Calibrated on real MoonBoard grades.</p>
+<a class="card" href="live/"><b>Live demo</b><span>Pick a real MoonBoard benchmark, edit it and run the council in your browser (Python via WebAssembly, no server).</span></a>
+<a class="card" href="sample-run/moonboard2016/report.html"><b>Report: MoonBoard 2016, 363 real benchmarks</b><span>Who the board favours, and 16 verified fixes. Grades are V-grades fitted on real problems.</span></a>
+<a class="card" href="real-board/calibration.json"><b>Calibration: model vs real grades</b><span>Every setting tried, the fitted line, and the held-out test against baselines.</span></a>
+<a class="card" href="sample-run/wall30/report.html"><b>Report: 30° test wall, 120 problems</b><span>Generated stress test, including cramped starts.</span></a>
+<a class="card" href="sample-run/wall45/report.html"><b>Report: 45° test wall, 80 problems</b><span>Same council on a steeper wall.</span></a>
+</main></body></html>

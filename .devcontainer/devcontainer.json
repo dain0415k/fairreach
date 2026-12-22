@@ -1,0 +1,5 @@
+{
+  "name": "fairreach",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "python -m unittest discover -s tests -t . && python -m fairreach audit --demo --limit 30 --out out/demo"
+}

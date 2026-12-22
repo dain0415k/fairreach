@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FairReach live: is this climb fair for every body?</title>
+<style>
+:root{color-scheme:light;--surface-1:#fff;--surface-2:#f6f6f4;--text-primary:#191919;--text-secondary:#666;
+--border:#e2e2de;--s1:#257de0;--s2:#f47230;--good:#0a7d22;--warn:#b25d00;--hold:#c9c9c4}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface-1:#191919;--surface-2:#222;--text-primary:#efefef;
+--text-secondary:#9c9c9c;--border:#333;--s1:#338ced;--s2:#e76624;--good:#3cc25a;--warn:#e0a040;--hold:#4a4a46}}
+body{margin:0;background:var(--surface-1);color:var(--text-primary);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:26px;margin:0 0 4px}p.sub{color:var(--text-secondary);margin:0 0 18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+label{font-size:13px;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px}
+select{font:inherit;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
+button.primary{background:var(--s1);border-color:var(--s1);color:#fff}button:disabled{opacity:.5;cursor:default}
+.cols{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:18px;margin-top:16px}
+.panel{background:var(--surface-2);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+#wall{width:100%;background:var(--surface-1);border-radius:10px;cursor:pointer}
+#wall .hold{fill:var(--hold)}#wall .hand{fill:none;stroke:var(--text-primary);stroke-width:1.8}
+#wall .foot{fill:none;stroke:var(--text-secondary);stroke-width:1.4;stroke-dasharray:2 2}
+#wall text{fill:var(--text-primary);font-size:11px;pointer-events:none}
+#wall .hit{fill:transparent}#wall .new{fill:var(--s1)}
+.bodies{display:grid;gap:6px}.brow{display:grid;grid-template-columns:70px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.bar{height:12px;border-radius:3px;background:var(--s1)}.bar.x{background:var(--warn)}
+.lanes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lane{border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--text-secondary);transition:all .2s}
+.lane b{display:block;color:var(--text-primary);font-size:13.5px}.lane.on{border-color:var(--s1);box-shadow:0 0 0 2px var(--s1) inset}
+#log{max-height:260px;overflow:auto;font-size:13px;margin:0;padding:0;list-style:none}
+#log li{padding:3px 0;border-bottom:1px solid var(--border)}#log .ok{color:var(--good)}#log .no{color:var(--text-secondary)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-secondary)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.note{color:var(--text-secondary);font-size:13px}.warn{color:var(--warn)}
+iframe{width:100%;height:1300px;border:1px solid var(--border);border-radius:12px;margin-top:10px;background:var(--surface-1)}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.lanes{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>FairReach, live in your browser</h1>
+<p class="sub">Pick a climbing problem, then tap holds to change it. Five climber bodies, 150 to 190 cm, find their own way
+up as you edit. The default wall is the MoonBoard 2016 set with real benchmark problems, listed most unfair first;
+grades there are estimated V-grades fitted on real problems. Ask the council to fix it and watch the agents propose hold changes and keep only the ones they can prove.
+Python runs here through WebAssembly (Pyodide); nothing is sent to a server.</p>
+
+<div class="row">
+  <label>Wall<select id="wall-pick" disabled><option value="moonboard">MoonBoard 2016, real benchmarks</option><option value="test">Generated test wall</option></select></label>
+  <label>Problem<select id="prob" disabled><option>loading…</option></select></label>
+  <button id="fix" class="primary" disabled>Loading Python…</button>
+  <button id="apply" disabled>Use the fix</button>
+  <button id="reset" disabled>Reset problem</button>
+  <button id="cat" disabled>Audit 12 problems</button>
+</div>
+
+<div class="cols">
+  <div>
+    <div class="panel">
+      <svg id="wall" role="img" aria-label="climbing wall"></svg>
+      <div class="legend" style="margin-top:6px"><span><i class="sw" style="background:var(--s2)"></i>150 cm path</span>
+        <span><i class="sw" style="background:var(--s1)"></i>190 cm path</span><span>tap: off → hand → foot → off</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="panel"><b>Grade for each body</b> <span class="note" id="gap"></span>
+      <div class="bodies" id="bodies" style="margin-top:8px"></div>
+      <p class="note" id="find"></p></div>
+    <div class="panel"><div class="lanes">
+      <div class="lane" id="L-climb"><b>Climber Squad</b>13 bodies each find their own beta</div>
+      <div class="lane" id="L-audit"><b>Auditor</b>names the unfair move and who it hurts</div>
+      <div class="lane" id="L-set"><b>Setters</b>targeted + search (+ LLM) propose hold switches</div>
+      <div class="lane" id="L-ver"><b>Verifier</b>unseen bodies, grade kept, nobody stranded</div>
+      <div class="lane" id="L-brk"><b>Beta Breaker</b>hunts the worst body over 60+ shapes</div>
+    </div></div>
+    <div class="panel"><ul id="log"><li class="no">The log fills in when the council runs.</li></ul></div>
+  </div>
+</div>
+<p class="note" id="dl"></p>
+<iframe id="report" title="Full report" hidden></iframe>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let worker, D, board, holds = {}, original, cur, fixed = null, seq = 0, busy = false, pending = 0;
+const NS = "http://www.w3.org/2000/svg";
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function clone(p) { return JSON.parse(JSON.stringify(p)); }
+function log(text, cls) { const li = document.createElement("li"); li.textContent = text; if (cls) li.className = cls; $("log").prepend(li); }
+function lane(id) { document.querySelectorAll(".lane").forEach((l) => l.classList.toggle("on", l.id === id)); }
+function edits(es) { const n = { add_hand: "add hold", add_foot: "add foothold", remove: "remove", raise_start: "start on" }; return es.map((e) => `${n[e.op] || e.op} ${e.hold}`).join(", ") || "none"; }
+
+function drawWall(betas) {
+  const svg = $("wall"); svg.innerHTML = "";
+  const W = 230, s = W / board.width, H = board.height * s;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H.toFixed(0)}`);
+  const X = (v) => v * s, Y = (v) => H - v * s;
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" }, svg);
+  for (const h of board.holds) el("circle", { class: "hold", cx: X(h.x), cy: Y(h.y), r: h.kind === "chip" ? 1.6 : 2.4 }, svg);
+  const cols = { 0: "var(--s2)", 4: "var(--s1)" };
+  (betas || []).forEach((b, i) => {
+    if (!b.ok || !(i in cols)) return;
+    const pts = [];
+    for (const m of b.moves) for (const hid of m[1].split("+")) if (holds[hid]) pts.push(`${X(holds[hid].x)},${Y(holds[hid].y)}`);
+    el("polyline", { points: pts.join(" "), fill: "none", stroke: cols[i], "stroke-width": 2, "stroke-opacity": .85 }, svg);
+  });
+  const orig = new Set([...original.hands, ...original.feet]);
+  for (const hid of cur.feet) { const h = holds[hid]; el("circle", { class: "foot", cx: X(h.x), cy: Y(h.y), r: 5 }, svg); }
+  for (const hid of cur.hands) {
+    const h = holds[hid];
+    el("circle", { class: "hand", cx: X(h.x), cy: Y(h.y), r: hid === cur.finish ? 7.5 : 6 }, svg);
+    if (cur.start.includes(hid) || hid === cur.finish) el("text", { x: X(h.x) + 9, y: Y(h.y) + 4 }, svg).textContent = cur.start.includes(hid) ? "S" : "F";
+  }
+  for (const hid of [...cur.hands, ...cur.feet]) if (!orig.has(hid)) { const h = holds[hid]; el("circle", { class: "new", cx: X(h.x), cy: Y(h.y), r: 3.5 }, svg); }
+  for (const h of board.holds) {
+    const c = el("circle", { class: "hit", cx: X(h.x), cy: Y(h.y), r: 7 }, svg);
+    c.addEventListener("click", () => toggle(h.id));
+    el("title", {}, c).textContent = `${h.id} ${h.kind}`;
+  }
+}
+
+function toggle(hid) {
+  if (busy || cur.start.includes(hid) || hid === cur.finish) return;
+  const h = holds[hid];
+  if (cur.hands.includes(hid)) { cur.hands = cur.hands.filter((x) => x !== hid); cur.feet.push(hid); }
+  else if (cur.feet.includes(hid)) { cur.feet = cur.feet.filter((x) => x !== hid); }
+  else if (h.kind !== "chip") cur.hands.push(hid); else cur.feet.push(hid);
+  fixed = null; $("apply").disabled = true; refresh();
+}
+
+function refresh() { drawWall(); worker.postMessage({ kind: "betas", id: ++seq, problem: cur }); }
+
+function showBetas(d) {
+  if (d.error) { $("find").textContent = d.error; return; }
+  drawWall(d.bodies);
+  const box = $("bodies"); box.innerHTML = "";
+  const max = 12;
+  for (const b of d.bodies) {
+    const r = document.createElement("div"); r.className = "brow";
+    const w = b.ok ? Math.max(2, 100 * Math.min(b.grade, max) / max) : 100;
+    r.innerHTML = `<span>${b.height} cm</span><div><div class="bar ${b.ok ? "" : "x"}" style="width:${w}%"></div></div><span>${b.ok ? (D.unit === "estimated V" ? "V" + b.grade.toFixed(1) : b.grade.toFixed(1)) : "can't finish"}</span>`;
+    box.appendChild(r);
+  }
+  $("gap").textContent = d.loss == null ? "· the 170 cm reference can't finish" : `· gap ${d.loss.toFixed(2)} ${D.unit === "estimated V" ? "V-grades" : "grades"} (${d.bias})`;
+  $("find").textContent = d.findings.join(" ");
+}
+
+function onEvent(ev) {
+  if (ev.type === "audit") { lane("L-audit"); log(`Auditor: ${ev.problem} reference grade ${ev.ref_grade}, gap ${ev.train_loss} (${ev.bias})${ev.impossible.length ? ", can't finish: " + ev.impossible.join(", ") : ""}`); }
+  else if (ev.type === "proposals") { lane("L-set"); log(`Setters, round ${ev.round}: ` + (ev.proposals.map((p) => `${edits(p.edits)} [${p.source}]`).join(" | ") || "nothing to propose")); }
+  else if (ev.type === "verdict") { lane(ev.accepted ? "L-ver" : "L-brk"); log(ev.accepted ? `Verifier accepts ${edits(ev.proposal.edits)}: unseen-body gap ${ev.metrics.holdout_before} → ${ev.metrics.holdout_after}, grade drift ${ev.metrics.ref_drift}` : `Verifier rejects ${edits(ev.proposal.edits)}: ${ev.reasons.join("; ")}`, ev.accepted ? "ok" : "no"); }
+  else if (ev.type === "done") { lane(""); log(`Done: ${ev.status}, edits ${edits(ev.edits)}`, "ok"); }
+  else if (ev.type === "skip") log(`Skipped: ${ev.reason}`, "no");
+  else if (ev.type === "problem") { lane("L-climb"); log(`[${ev.n}/${ev.total}] ${ev.problem}: ${ev.status}, gap ${ev.before} → ${ev.after}`); }
+}
+
+function setBusy(b) { busy = b; for (const id of ["fix", "reset", "cat", "prob", "wall-pick"]) $(id).disabled = b; if (b) $("apply").disabled = true; }
+
+function report(html, name) {
+  const f = $("report"); f.hidden = false; f.srcdoc = html;
+  const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+  $("dl").innerHTML = `<a download="${name}" href="${url}">Download this report</a>`;
+}
+
+function pick() { original = clone(D.problems[+$("prob").value]); cur = clone(original); fixed = null; $("apply").disabled = true; refresh(); }
+
+worker = new Worker("worker.js");
+worker.onmessage = (m) => {
+  const msg = m.data;
+  if (msg.type === "ready" || (msg.type === "done" && msg.kind === "wall")) {
+    D = msg.data; board = D.board; holds = {}; for (const h of board.holds) holds[h.id] = h;
+    $("prob").innerHTML = D.problems.map((p, i) => `<option value="${i}">${p.name} (${p.meta.style || p.meta.grade})</option>`).join("");
+    setBusy(false); $("fix").textContent = "Fix this problem"; pick();
+  } else if (msg.type === "event") onEvent(msg.event);
+  else if (msg.type === "done") {
+    if (msg.kind === "betas") { if (msg.id === seq) showBetas(msg.data); }
+    else if (msg.kind === "fix") {
+      setBusy(false); const r = msg.data.record;
+      if (r.fixed) { fixed = r.fixed; $("apply").disabled = !(r.edits && r.edits.length); }
+      if (r.tradeoff) log(`Setter's call: ${edits(r.tradeoff.edits)} would make it fair but moves the grade by ${r.tradeoff.ref_delta}`, "no");
+      report(msg.data.report, `fairreach-${cur.name}.html`);
+    } else if (msg.kind === "catalogue") { setBusy(false); lane(""); report(msg.data.report, "fairreach-audit.html"); log(`Audit done: ${msg.data.summary.flagged} of ${msg.data.summary.audited} flagged, ${msg.data.summary.by_status.fixed || 0} fixed`, "ok"); }
+  } else if (msg.type === "error") { setBusy(false); log("Error: " + msg.message, "no"); }
+};
+$("prob").onchange = pick;
+$("wall-pick").onchange = () => { setBusy(true); $("log").innerHTML = ""; worker.postMessage({ kind: "wall", id: ++seq, wall: $("wall-pick").value }); };
+$("reset").onclick = () => { cur = clone(original); fixed = null; $("apply").disabled = true; refresh(); };
+$("fix").onclick = () => { setBusy(true); $("log").innerHTML = ""; lane("L-climb"); log("Climber Squad: solving 13 bodies…"); worker.postMessage({ kind: "fix", id: ++seq, problem: cur }); };
+$("apply").onclick = () => { if (fixed) { cur = clone(fixed); $("apply").disabled = true; refresh(); } };
+$("cat").onclick = () => { setBusy(true); $("log").innerHTML = ""; log("Auditing the first 12 problems (about a minute)…"); worker.postMessage({ kind: "catalogue", id: ++seq, n: 12 }); };
+</script>
+</body>
+</html>

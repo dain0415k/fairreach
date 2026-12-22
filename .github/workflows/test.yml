@@ -1,0 +1,22 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -t . -v
+      - run: python -m fairreach audit --demo --limit 30 --out out/demo
+      - run: python -m fairreach audit --board configs/test-wall/board.json --problems configs/test-wall/problems.json --limit 20 --out out/config
+      - run: python -m fairreach audit --board docs/real-board/board.json --problems docs/real-board/benchmarks.json --out out/moonboard
+      - name: Re-run the calibration and check it matches the saved numbers
+        run: |
+          python -m fairreach calibrate --out out/real-board
+          python -c "import json; a=json.load(open('out/real-board/calibration.json')); b=json.load(open('docs/real-board/calibration.json')); assert a['test']==b['test'] and a['grade_fit']==b['grade_fit'], (a['test'], b['test']); print('calibration reproduced:', a['test'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fairreach-reports
+          path: out/

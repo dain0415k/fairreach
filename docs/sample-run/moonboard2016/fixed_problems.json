@@ -1,0 +1,916 @@
+[
+ {
+  "name": "MB21492",
+  "start": [
+   "G7"
+  ],
+  "finish": "C18",
+  "hands": [
+   "F8",
+   "J11",
+   "I12",
+   "C15",
+   "D16",
+   "C18",
+   "G7",
+   "G10"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "I5"
+  ],
+  "note": "MoonBoard 2016, 7C, benchmark",
+  "meta": {
+   "grade": "7C",
+   "v": 9,
+   "benchmark": true,
+   "repeats": 276,
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "G7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "G10"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB25904",
+  "start": [
+   "G2"
+  ],
+  "finish": "C18",
+  "hands": [
+   "G2",
+   "J14",
+   "G17",
+   "D7",
+   "I11",
+   "C18",
+   "E9"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22"
+  ],
+  "note": "MoonBoard 2016, 7C+, benchmark",
+  "meta": {
+   "grade": "7C+",
+   "v": 10,
+   "benchmark": true,
+   "repeats": 42,
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "E10"
+    },
+    {
+     "op": "add_hand",
+     "hold": "E9"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB30609",
+  "start": [
+   "D8",
+   "F6"
+  ],
+  "finish": "H18",
+  "hands": [
+   "F6",
+   "G11",
+   "H15",
+   "H18",
+   "D8"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "D6",
+   "F10"
+  ],
+  "note": "MoonBoard 2016, 8A, benchmark",
+  "meta": {
+   "grade": "8A",
+   "v": 11,
+   "benchmark": true,
+   "repeats": 25,
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "D8"
+    },
+    {
+     "op": "add_foot",
+     "hold": "F10"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB53487",
+  "start": [
+   "B3"
+  ],
+  "finish": "I18",
+  "hands": [
+   "B3",
+   "A14",
+   "B9",
+   "G14",
+   "I18",
+   "D8",
+   "F8"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22"
+  ],
+  "note": "MoonBoard 2016, 7C+, benchmark",
+  "meta": {
+   "grade": "7C+",
+   "v": 10,
+   "benchmark": true,
+   "repeats": 128,
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "D8"
+    },
+    {
+     "op": "add_hand",
+     "hold": "F8"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB53544",
+  "start": [
+   "I7"
+  ],
+  "finish": "A18",
+  "hands": [
+   "H8",
+   "F11",
+   "D15",
+   "A18",
+   "I10",
+   "I7"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "J5"
+  ],
+  "note": "MoonBoard 2016, 7B, benchmark",
+  "meta": {
+   "grade": "7B",
+   "v": 8,
+   "benchmark": true,
+   "repeats": 206,
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "I10"
+    },
+    {
+     "op": "raise_start",
+     "hold": "I7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB62267",
+  "start": [
+   "I4",
+   "D3"
+  ],
+  "finish": "D18",
+  "hands": [
+   "I4",
+   "I14",
+   "E10",
+   "D18",
+   "D3"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "G2"
+  ],
+  "note": "MoonBoard 2016, 7C, benchmark",
+  "meta": {
+   "grade": "7C",
+   "v": 9,
+   "benchmark": true,
+   "repeats": 335,
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "D3"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB62575",
+  "start": [
+   "B7"
+  ],
+  "finish": "A18",
+  "hands": [
+   "K7",
+   "D10",
+   "H14",
+   "A16",
+   "A18",
+   "D8",
+   "B7"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "K6"
+  ],
+  "note": "MoonBoard 2016, 8A+, benchmark",
+  "meta": {
+   "grade": "8A+",
+   "v": 12,
+   "benchmark": true,
+   "repeats": 9,
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "D8"
+    },
+    {
+     "op": "raise_start",
+     "hold": "B7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB77712",
+  "start": [
+   "G6",
+   "J2"
+  ],
+  "finish": "A18",
+  "hands": [
+   "G6",
+   "J2",
+   "D15",
+   "F13",
+   "J10",
+   "A18",
+   "I12"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "I9"
+  ],
+  "note": "MoonBoard 2016, 7B+, benchmark",
+  "meta": {
+   "grade": "7B+",
+   "v": 8,
+   "benchmark": true,
+   "repeats": 125,
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "I12"
+    },
+    {
+     "op": "add_foot",
+     "hold": "I9"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB83988",
+  "start": [
+   "G2",
+   "J2"
+  ],
+  "finish": "E18",
+  "hands": [
+   "G2",
+   "J2",
+   "B13",
+   "E10",
+   "F7",
+   "E18",
+   "F9",
+   "F6"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22"
+  ],
+  "note": "MoonBoard 2016, 7B+, benchmark",
+  "meta": {
+   "grade": "7B+",
+   "v": 8,
+   "benchmark": true,
+   "repeats": 134,
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "F9"
+    },
+    {
+     "op": "add_hand",
+     "hold": "F6"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB91747",
+  "start": [
+   "G2"
+  ],
+  "finish": "G18",
+  "hands": [
+   "G2",
+   "F7",
+   "F10",
+   "A12",
+   "D17",
+   "G18",
+   "H11",
+   "H9"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22"
+  ],
+  "note": "MoonBoard 2016, 7C+, benchmark",
+  "meta": {
+   "grade": "7C+",
+   "v": 10,
+   "benchmark": true,
+   "repeats": 18,
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "H11"
+    },
+    {
+     "op": "add_hand",
+     "hold": "H9"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB191609",
+  "start": [
+   "K5"
+  ],
+  "finish": "G18",
+  "hands": [
+   "K5",
+   "C15",
+   "E8",
+   "G11",
+   "G18",
+   "J13"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22"
+  ],
+  "note": "MoonBoard 2016, 7B+, benchmark",
+  "meta": {
+   "grade": "7B+",
+   "v": 8,
+   "benchmark": true,
+   "repeats": 211,
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "J13"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB199290",
+  "start": [
+   "J6"
+  ],
+  "finish": "C18",
+  "hands": [
+   "C15",
+   "H14",
+   "I12",
+   "K8",
+   "C18",
+   "J6",
+   "I5"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "G4"
+  ],
+  "note": "MoonBoard 2016, 7B, benchmark",
+  "meta": {
+   "grade": "7B",
+   "v": 8,
+   "benchmark": true,
+   "repeats": 319,
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "J6"
+    },
+    {
+     "op": "add_hand",
+     "hold": "I5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB201020",
+  "start": [
+   "I7"
+  ],
+  "finish": "G18",
+  "hands": [
+   "C15",
+   "E6",
+   "F11",
+   "G18",
+   "I7",
+   "I8"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "J5"
+  ],
+  "note": "MoonBoard 2016, 7A+, benchmark",
+  "meta": {
+   "grade": "7A+",
+   "v": 7,
+   "benchmark": true,
+   "repeats": 438,
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "I7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "I8"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB214484",
+  "start": [
+   "G4"
+  ],
+  "finish": "A18",
+  "hands": [
+   "G4",
+   "H8",
+   "C10",
+   "D15",
+   "A18",
+   "D13",
+   "F15"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22"
+  ],
+  "note": "MoonBoard 2016, 7B, benchmark",
+  "meta": {
+   "grade": "7B",
+   "v": 8,
+   "benchmark": true,
+   "repeats": 877,
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "D13"
+    },
+    {
+     "op": "add_hand",
+     "hold": "F15"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB281994",
+  "start": [
+   "G7"
+  ],
+  "finish": "K18",
+  "hands": [
+   "B12",
+   "D8",
+   "H12",
+   "I15",
+   "K18",
+   "G7",
+   "F7"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "F5"
+  ],
+  "note": "MoonBoard 2016, 7C+, benchmark",
+  "meta": {
+   "grade": "7C+",
+   "v": 10,
+   "benchmark": true,
+   "repeats": 46,
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "G7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "F7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "MB335177",
+  "start": [
+   "H7"
+  ],
+  "finish": "H18",
+  "hands": [
+   "H15",
+   "C12",
+   "F8",
+   "H18",
+   "H7"
+  ],
+  "feet": [
+   "k1",
+   "k2",
+   "k3",
+   "k4",
+   "k5",
+   "k6",
+   "k7",
+   "k8",
+   "k9",
+   "k10",
+   "k11",
+   "k12",
+   "k13",
+   "k14",
+   "k15",
+   "k16",
+   "k17",
+   "k18",
+   "k19",
+   "k20",
+   "k21",
+   "k22",
+   "D6",
+   "I9"
+  ],
+  "note": "MoonBoard 2016, 8A, benchmark",
+  "meta": {
+   "grade": "8A",
+   "v": 11,
+   "benchmark": true,
+   "repeats": 23,
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "H7"
+    },
+    {
+     "op": "add_foot",
+     "hold": "I9"
+    }
+   ]
+  }
+ }
+]

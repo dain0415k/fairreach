@@ -1,0 +1,2157 @@
+[
+ {
+  "name": "P001",
+  "start": [
+   "C7",
+   "E6"
+  ],
+  "finish": "C18",
+  "hands": [
+   "E6",
+   "C10",
+   "B13",
+   "D14",
+   "C18",
+   "C7",
+   "E7"
+  ],
+  "feet": [
+   "f20",
+   "f1",
+   "f15",
+   "C5"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "C7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "E7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P002",
+  "start": [
+   "H1",
+   "G1"
+  ],
+  "finish": "A17",
+  "hands": [
+   "H1",
+   "G1",
+   "E3",
+   "D5",
+   "B7",
+   "D9",
+   "F10",
+   "E13",
+   "E14",
+   "D16",
+   "A17"
+  ],
+  "feet": [
+   "f14",
+   "f18",
+   "f21",
+   "f11"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "D2"
+    },
+    {
+     "op": "add_foot",
+     "hold": "f11"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P003",
+  "start": [
+   "J4",
+   "K4"
+  ],
+  "finish": "I18",
+  "hands": [
+   "J4",
+   "K4",
+   "K9",
+   "J13",
+   "K16",
+   "I18",
+   "K13",
+   "I2"
+  ],
+  "feet": [
+   "f16",
+   "f17",
+   "f13",
+   "f19",
+   "I11"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "I11"
+    },
+    {
+     "op": "add_hand",
+     "hold": "K13"
+    },
+    {
+     "op": "add_hand",
+     "hold": "I2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P005",
+  "start": [
+   "E2"
+  ],
+  "finish": "I18",
+  "hands": [
+   "E2",
+   "F3",
+   "H6",
+   "J7",
+   "H8",
+   "H11",
+   "H14",
+   "H16",
+   "I18",
+   "D3"
+  ],
+  "feet": [
+   "f19",
+   "f12",
+   "f15"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "D3"
+    },
+    {
+     "op": "remove",
+     "hold": "F5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P007",
+  "start": [
+   "K7"
+  ],
+  "finish": "B18",
+  "hands": [
+   "K7",
+   "K11",
+   "I12",
+   "G15",
+   "E16",
+   "B18"
+  ],
+  "feet": [
+   "f10",
+   "f3",
+   "f6",
+   "H9"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "H9"
+    },
+    {
+     "op": "remove",
+     "hold": "I10"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P008",
+  "start": [
+   "F4"
+  ],
+  "finish": "E18",
+  "hands": [
+   "F4",
+   "D7",
+   "G9",
+   "J10",
+   "J12",
+   "K15",
+   "H16",
+   "E18",
+   "F14"
+  ],
+  "feet": [
+   "f14",
+   "f1",
+   "f8",
+   "f13"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "F14"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P009",
+  "start": [
+   "E3",
+   "G4"
+  ],
+  "finish": "H18",
+  "hands": [
+   "E3",
+   "G4",
+   "G8",
+   "H12",
+   "J16",
+   "H18"
+  ],
+  "feet": [
+   "f1",
+   "f13",
+   "f22",
+   "f19",
+   "H10",
+   "H13"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "H10"
+    },
+    {
+     "op": "add_foot",
+     "hold": "H13"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P012",
+  "start": [
+   "H2"
+  ],
+  "finish": "C17",
+  "hands": [
+   "H2",
+   "G3",
+   "F4",
+   "F6",
+   "E9",
+   "G10",
+   "F11",
+   "E12",
+   "E14",
+   "C17",
+   "C13"
+  ],
+  "feet": [
+   "f12",
+   "f11",
+   "f4"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "E15"
+    },
+    {
+     "op": "add_hand",
+     "hold": "C13"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P013",
+  "start": [
+   "H1"
+  ],
+  "finish": "F18",
+  "hands": [
+   "H1",
+   "K4",
+   "I5",
+   "I7",
+   "H8",
+   "G10",
+   "G12",
+   "G13",
+   "I14",
+   "J15",
+   "H16",
+   "F18"
+  ],
+  "feet": [
+   "f4",
+   "f2",
+   "f10",
+   "f16"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "I3"
+    },
+    {
+     "op": "add_foot",
+     "hold": "f16"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P015",
+  "start": [
+   "G2",
+   "I2"
+  ],
+  "finish": "C18",
+  "hands": [
+   "G2",
+   "I2",
+   "H3",
+   "F4",
+   "F5",
+   "H6",
+   "J7",
+   "H8",
+   "G11",
+   "E12",
+   "D17",
+   "C18"
+  ],
+  "feet": [
+   "f6",
+   "f18",
+   "f7",
+   "C13"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "D14"
+    },
+    {
+     "op": "add_foot",
+     "hold": "C13"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P016",
+  "start": [
+   "G1",
+   "F1"
+  ],
+  "finish": "B18",
+  "hands": [
+   "G1",
+   "F1",
+   "E2",
+   "G4",
+   "G6",
+   "F7",
+   "D9",
+   "C10",
+   "B14",
+   "E15",
+   "C16",
+   "B18"
+  ],
+  "feet": [
+   "f3",
+   "f9",
+   "f18"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "C12"
+    },
+    {
+     "op": "remove",
+     "hold": "E11"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P017",
+  "start": [
+   "A8"
+  ],
+  "finish": "D18",
+  "hands": [
+   "D8",
+   "E12",
+   "B15",
+   "D18",
+   "A8"
+  ],
+  "feet": [
+   "f3",
+   "f17",
+   "f22",
+   "A6",
+   "C9"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "A8"
+    },
+    {
+     "op": "add_foot",
+     "hold": "C9"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P018",
+  "start": [
+   "E4"
+  ],
+  "finish": "F17",
+  "hands": [
+   "E4",
+   "D8",
+   "E11",
+   "G14",
+   "I16",
+   "F17",
+   "B8",
+   "B6"
+  ],
+  "feet": [
+   "f20",
+   "f22",
+   "f18"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "B8"
+    },
+    {
+     "op": "add_hand",
+     "hold": "B6"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P019",
+  "start": [
+   "E5",
+   "C4"
+  ],
+  "finish": "C18",
+  "hands": [
+   "E5",
+   "C4",
+   "E9",
+   "B14",
+   "C18",
+   "B11"
+  ],
+  "feet": [
+   "f18",
+   "f15",
+   "f1",
+   "D3"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "B11"
+    },
+    {
+     "op": "remove",
+     "hold": "C10"
+    },
+    {
+     "op": "add_foot",
+     "hold": "D3"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P020",
+  "start": [
+   "C8",
+   "D6"
+  ],
+  "finish": "G18",
+  "hands": [
+   "D6",
+   "E9",
+   "H10",
+   "I11",
+   "I14",
+   "J15",
+   "G18",
+   "C8",
+   "E8"
+  ],
+  "feet": [
+   "f19",
+   "f13",
+   "f6",
+   "F6"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "C8"
+    },
+    {
+     "op": "add_hand",
+     "hold": "E8"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P021",
+  "start": [
+   "G2"
+  ],
+  "finish": "K17",
+  "hands": [
+   "G2",
+   "G4",
+   "J5",
+   "I6",
+   "J8",
+   "I9",
+   "I11",
+   "H13",
+   "K17",
+   "I13"
+  ],
+  "feet": [
+   "f20",
+   "f3",
+   "f4"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "I15"
+    },
+    {
+     "op": "add_hand",
+     "hold": "I13"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P025",
+  "start": [
+   "C7",
+   "E6"
+  ],
+  "finish": "F18",
+  "hands": [
+   "E6",
+   "C7",
+   "C11",
+   "A14",
+   "C15",
+   "F16",
+   "F18",
+   "B5"
+  ],
+  "feet": [
+   "f18",
+   "f10",
+   "C6"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "C7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "B5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P027",
+  "start": [
+   "A4"
+  ],
+  "finish": "F18",
+  "hands": [
+   "A4",
+   "C7",
+   "E11",
+   "G13",
+   "G16",
+   "F18"
+  ],
+  "feet": [
+   "f6",
+   "f15",
+   "f20",
+   "f22",
+   "B5",
+   "D6"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "B5"
+    },
+    {
+     "op": "add_foot",
+     "hold": "D6"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P029",
+  "start": [
+   "I8",
+   "K7"
+  ],
+  "finish": "H18",
+  "hands": [
+   "I10",
+   "I15",
+   "H18",
+   "I8",
+   "K7"
+  ],
+  "feet": [
+   "f16",
+   "f6",
+   "f15",
+   "J6",
+   "I6"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "I8"
+    },
+    {
+     "op": "raise_start",
+     "hold": "K7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P032",
+  "start": [
+   "D6",
+   "C6"
+  ],
+  "finish": "A18",
+  "hands": [
+   "D6",
+   "C6",
+   "C11",
+   "E13",
+   "A18",
+   "D5",
+   "F6"
+  ],
+  "feet": [
+   "f5",
+   "f15"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "D5"
+    },
+    {
+     "op": "add_hand",
+     "hold": "F6"
+    },
+    {
+     "op": "remove",
+     "hold": "C16"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P033",
+  "start": [
+   "J1"
+  ],
+  "finish": "K18",
+  "hands": [
+   "J1",
+   "J3",
+   "K5",
+   "I6",
+   "J7",
+   "H8",
+   "E9",
+   "D10",
+   "I13",
+   "K15",
+   "J17",
+   "K18",
+   "E10"
+  ],
+  "feet": [
+   "f6",
+   "f4",
+   "f8"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "E10"
+    },
+    {
+     "op": "remove",
+     "hold": "G11"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P034",
+  "start": [
+   "D5",
+   "B5"
+  ],
+  "finish": "C17",
+  "hands": [
+   "D5",
+   "A8",
+   "B12",
+   "B15",
+   "C17",
+   "B6",
+   "B5"
+  ],
+  "feet": [
+   "f11",
+   "f16",
+   "f19",
+   "D4"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "B6"
+    },
+    {
+     "op": "raise_start",
+     "hold": "B5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P035",
+  "start": [
+   "C6",
+   "A6"
+  ],
+  "finish": "G18",
+  "hands": [
+   "C6",
+   "A6",
+   "A11",
+   "D15",
+   "G18",
+   "D5"
+  ],
+  "feet": [
+   "f21",
+   "f5"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "D5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P040",
+  "start": [
+   "B5"
+  ],
+  "finish": "B17",
+  "hands": [
+   "B5",
+   "D9",
+   "B11",
+   "B14",
+   "B17",
+   "B8"
+  ],
+  "feet": [
+   "f13",
+   "f19",
+   "f16",
+   "f4",
+   "B7"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "B7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "B8"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P041",
+  "start": [
+   "H6",
+   "J7"
+  ],
+  "finish": "G18",
+  "hands": [
+   "H6",
+   "J10",
+   "H13",
+   "E16",
+   "G18",
+   "J7",
+   "I6"
+  ],
+  "feet": [
+   "f4",
+   "f14",
+   "f12",
+   "D11",
+   "G6"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "D11"
+    },
+    {
+     "op": "raise_start",
+     "hold": "J7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "I6"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P045",
+  "start": [
+   "G6"
+  ],
+  "finish": "E18",
+  "hands": [
+   "G6",
+   "H8",
+   "H10",
+   "H17",
+   "E18",
+   "J13"
+  ],
+  "feet": [
+   "f16",
+   "f8",
+   "f14",
+   "f15"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "J13"
+    },
+    {
+     "op": "remove",
+     "hold": "K14"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P046",
+  "start": [
+   "G2"
+  ],
+  "finish": "I18",
+  "hands": [
+   "G2",
+   "F4",
+   "F8",
+   "D9",
+   "E11",
+   "G12",
+   "I13",
+   "I14",
+   "I15",
+   "G16",
+   "I18"
+  ],
+  "feet": [
+   "f10",
+   "f17",
+   "f11",
+   "G7"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "H6"
+    },
+    {
+     "op": "add_foot",
+     "hold": "G7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P051",
+  "start": [
+   "D4"
+  ],
+  "finish": "J18",
+  "hands": [
+   "D4",
+   "D8",
+   "E11",
+   "H12",
+   "G14",
+   "E16",
+   "H17",
+   "J18",
+   "B5",
+   "B7"
+  ],
+  "feet": [
+   "f21",
+   "f20",
+   "f2",
+   "f18"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "B5"
+    },
+    {
+     "op": "add_hand",
+     "hold": "B7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P055",
+  "start": [
+   "K5"
+  ],
+  "finish": "I18",
+  "hands": [
+   "K5",
+   "H8",
+   "F11",
+   "H14",
+   "I18",
+   "G6"
+  ],
+  "feet": [
+   "f14",
+   "f18",
+   "f13",
+   "f10",
+   "G8"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "G6"
+    },
+    {
+     "op": "add_foot",
+     "hold": "G8"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P057",
+  "start": [
+   "B6"
+  ],
+  "finish": "I18",
+  "hands": [
+   "B6",
+   "A10",
+   "C14",
+   "F16",
+   "I18"
+  ],
+  "feet": [
+   "f5",
+   "f3",
+   "f19",
+   "f22",
+   "D14",
+   "E14"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "D14"
+    },
+    {
+     "op": "add_foot",
+     "hold": "E14"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P058",
+  "start": [
+   "B8"
+  ],
+  "finish": "F17",
+  "hands": [
+   "E8",
+   "G10",
+   "G14",
+   "F17",
+   "B8"
+  ],
+  "feet": [
+   "f9",
+   "f10",
+   "C6"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "B8"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P059",
+  "start": [
+   "A7"
+  ],
+  "finish": "D18",
+  "hands": [
+   "D8",
+   "G10",
+   "F13",
+   "F16",
+   "D18",
+   "A7",
+   "C8"
+  ],
+  "feet": [
+   "f13",
+   "f20",
+   "f15",
+   "A5"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "A7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "C8"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P060",
+  "start": [
+   "D6"
+  ],
+  "finish": "F18",
+  "hands": [
+   "D6",
+   "F10",
+   "E13",
+   "D17",
+   "F18",
+   "D4"
+  ],
+  "feet": [
+   "f8",
+   "f20",
+   "f4",
+   "A4"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "D4"
+    },
+    {
+     "op": "raise_start",
+     "hold": "D6"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P061",
+  "start": [
+   "F1",
+   "D1"
+  ],
+  "finish": "I17",
+  "hands": [
+   "F1",
+   "D1",
+   "E3",
+   "E5",
+   "D6",
+   "F8",
+   "G9",
+   "I12",
+   "J14",
+   "J15",
+   "I17",
+   "I13"
+  ],
+  "feet": [
+   "f6",
+   "f18",
+   "f21"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "G11"
+    },
+    {
+     "op": "add_hand",
+     "hold": "I13"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P063",
+  "start": [
+   "J7",
+   "I5"
+  ],
+  "finish": "D18",
+  "hands": [
+   "I5",
+   "G9",
+   "I11",
+   "F12",
+   "C15",
+   "D18",
+   "J7",
+   "H6"
+  ],
+  "feet": [
+   "f17",
+   "f10",
+   "f5",
+   "f4",
+   "G5"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "J7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "H6"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P067",
+  "start": [
+   "E1",
+   "C2"
+  ],
+  "finish": "H18",
+  "hands": [
+   "E1",
+   "C2",
+   "C5",
+   "D6",
+   "C7",
+   "D8",
+   "E9",
+   "C10",
+   "B11",
+   "E13",
+   "H18"
+  ],
+  "feet": [
+   "f8",
+   "f19",
+   "f5"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "H16"
+    },
+    {
+     "op": "remove",
+     "hold": "F15"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P068",
+  "start": [
+   "D5",
+   "B5"
+  ],
+  "finish": "I17",
+  "hands": [
+   "D5",
+   "B5",
+   "A6",
+   "A8",
+   "C12",
+   "E15",
+   "F16",
+   "I17",
+   "C9"
+  ],
+  "feet": [
+   "f7",
+   "f22",
+   "f13"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "C9"
+    },
+    {
+     "op": "remove",
+     "hold": "A10"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P070",
+  "start": [
+   "I6",
+   "G6"
+  ],
+  "finish": "K18",
+  "hands": [
+   "I6",
+   "G6",
+   "H10",
+   "I14",
+   "K18"
+  ],
+  "feet": [
+   "f19",
+   "f9",
+   "I13"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "I13"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P071",
+  "start": [
+   "C6"
+  ],
+  "finish": "D18",
+  "hands": [
+   "C6",
+   "D10",
+   "E13",
+   "B14",
+   "D18"
+  ],
+  "feet": [
+   "f8",
+   "f14",
+   "f9",
+   "f22",
+   "E8",
+   "F11"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "E8"
+    },
+    {
+     "op": "add_foot",
+     "hold": "F11"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P072",
+  "start": [
+   "H5",
+   "H7"
+  ],
+  "finish": "G18",
+  "hands": [
+   "H5",
+   "F6",
+   "C7",
+   "D9",
+   "E12",
+   "H14",
+   "K15",
+   "J16",
+   "G18",
+   "H7",
+   "I9"
+  ],
+  "feet": [
+   "f6",
+   "f20",
+   "G5"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "H7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "I9"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P073",
+  "start": [
+   "C7",
+   "A7"
+  ],
+  "finish": "E17",
+  "hands": [
+   "C7",
+   "D10",
+   "G13",
+   "D14",
+   "E17",
+   "C8",
+   "A7"
+  ],
+  "feet": [
+   "f5",
+   "f10",
+   "B6"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "C8"
+    },
+    {
+     "op": "raise_start",
+     "hold": "A7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P076",
+  "start": [
+   "K6",
+   "J6"
+  ],
+  "finish": "G17",
+  "hands": [
+   "K6",
+   "J6",
+   "I10",
+   "H14",
+   "G17",
+   "E4"
+  ],
+  "feet": [
+   "f12",
+   "f11",
+   "f9"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "E4"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P077",
+  "start": [
+   "B1"
+  ],
+  "finish": "A17",
+  "hands": [
+   "B1",
+   "A3",
+   "B5",
+   "B8",
+   "C10",
+   "E11",
+   "D12",
+   "C14",
+   "B15",
+   "C16",
+   "A17",
+   "C2"
+  ],
+  "feet": [
+   "f9",
+   "f16"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "f2"
+    },
+    {
+     "op": "add_hand",
+     "hold": "C2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P078",
+  "start": [
+   "G1"
+  ],
+  "finish": "H18",
+  "hands": [
+   "G1",
+   "H2",
+   "I3",
+   "K4",
+   "K5",
+   "H6",
+   "I7",
+   "H8",
+   "E9",
+   "G13",
+   "G14",
+   "G15",
+   "H18",
+   "D9"
+  ],
+  "feet": [
+   "f4",
+   "f9",
+   "f15"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "F11"
+    },
+    {
+     "op": "add_hand",
+     "hold": "D9"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P085",
+  "start": [
+   "A6"
+  ],
+  "finish": "G18",
+  "hands": [
+   "A6",
+   "B9",
+   "D11",
+   "G14",
+   "G16",
+   "J17",
+   "G18"
+  ],
+  "feet": [
+   "f14",
+   "f18",
+   "f11",
+   "D9",
+   "F10"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "D9"
+    },
+    {
+     "op": "add_foot",
+     "hold": "F10"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P087",
+  "start": [
+   "C7",
+   "B7"
+  ],
+  "finish": "F18",
+  "hands": [
+   "C7",
+   "A11",
+   "C14",
+   "C16",
+   "F18",
+   "B7"
+  ],
+  "feet": [
+   "f2",
+   "f1",
+   "F5",
+   "F6"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "B7"
+    },
+    {
+     "op": "raise_start",
+     "hold": "C7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P093",
+  "start": [
+   "B5",
+   "C5"
+  ],
+  "finish": "K18",
+  "hands": [
+   "B5",
+   "C5",
+   "E8",
+   "H9",
+   "F10",
+   "I13",
+   "J15",
+   "K18",
+   "G8"
+  ],
+  "feet": [
+   "f3",
+   "f14",
+   "f5",
+   "J8"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "G8"
+    },
+    {
+     "op": "add_foot",
+     "hold": "J8"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P098",
+  "start": [
+   "A5"
+  ],
+  "finish": "E18",
+  "hands": [
+   "A5",
+   "B10",
+   "D16",
+   "E18",
+   "C14"
+  ],
+  "feet": [
+   "f20",
+   "f7",
+   "f9",
+   "E12"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "C14"
+    },
+    {
+     "op": "add_foot",
+     "hold": "E12"
+    },
+    {
+     "op": "remove",
+     "hold": "D14"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P100",
+  "start": [
+   "E8",
+   "D6"
+  ],
+  "finish": "G18",
+  "hands": [
+   "D6",
+   "G9",
+   "I13",
+   "I16",
+   "G18",
+   "E8",
+   "F10"
+  ],
+  "feet": [
+   "f15",
+   "f8",
+   "f21",
+   "F6"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "E8"
+    },
+    {
+     "op": "add_hand",
+     "hold": "F10"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P102",
+  "start": [
+   "B7"
+  ],
+  "finish": "B18",
+  "hands": [
+   "B7",
+   "C10",
+   "B14",
+   "B18"
+  ],
+  "feet": [
+   "f6",
+   "f17",
+   "f20",
+   "D8",
+   "D9"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "D8"
+    },
+    {
+     "op": "add_foot",
+     "hold": "D9"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P104",
+  "start": [
+   "E5",
+   "D5"
+  ],
+  "finish": "C17",
+  "hands": [
+   "E5",
+   "D5",
+   "E8",
+   "C14",
+   "C17",
+   "A11"
+  ],
+  "feet": [
+   "f12",
+   "f6",
+   "f20"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "A11"
+    },
+    {
+     "op": "remove",
+     "hold": "B10"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P105",
+  "start": [
+   "F1"
+  ],
+  "finish": "B17",
+  "hands": [
+   "F1",
+   "E2",
+   "C3",
+   "C6",
+   "C7",
+   "C9",
+   "B10",
+   "A16",
+   "B17"
+  ],
+  "feet": [
+   "f20",
+   "f16",
+   "f17"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "B12"
+    },
+    {
+     "op": "remove",
+     "hold": "B15"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P106",
+  "start": [
+   "E5"
+  ],
+  "finish": "E18",
+  "hands": [
+   "E5",
+   "G7",
+   "J10",
+   "H14",
+   "F15",
+   "E18",
+   "E13",
+   "E15"
+  ],
+  "feet": [
+   "f12",
+   "f18"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_hand",
+     "hold": "E13"
+    },
+    {
+     "op": "add_hand",
+     "hold": "E15"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P108",
+  "start": [
+   "G2",
+   "I2"
+  ],
+  "finish": "F17",
+  "hands": [
+   "G2",
+   "I2",
+   "I4",
+   "J5",
+   "J9",
+   "G10",
+   "G13",
+   "G15",
+   "E16",
+   "F17",
+   "I9"
+  ],
+  "feet": [
+   "f20",
+   "f22",
+   "f14"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped",
+   "edits": [
+    {
+     "op": "remove",
+     "hold": "J7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "I9"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P109",
+  "start": [
+   "E6"
+  ],
+  "finish": "G18",
+  "hands": [
+   "E6",
+   "G9",
+   "F13",
+   "H15",
+   "G18",
+   "H9"
+  ],
+  "feet": [
+   "f20",
+   "f8",
+   "f3",
+   "f11",
+   "G7"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "G7"
+    },
+    {
+     "op": "add_hand",
+     "hold": "H9"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P111",
+  "start": [
+   "H8"
+  ],
+  "finish": "F17",
+  "hands": [
+   "E10",
+   "E14",
+   "F17",
+   "H8"
+  ],
+  "feet": [
+   "f22",
+   "f11",
+   "f20",
+   "f5",
+   "F6"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "H8"
+    },
+    {
+     "op": "remove",
+     "hold": "G8"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P113",
+  "start": [
+   "C7"
+  ],
+  "finish": "D18",
+  "hands": [
+   "D6",
+   "F9",
+   "E11",
+   "C12",
+   "A15",
+   "D18",
+   "C7"
+  ],
+  "feet": [
+   "f15",
+   "f19",
+   "G5",
+   "E7"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "raise_start",
+     "hold": "C7"
+    },
+    {
+     "op": "add_foot",
+     "hold": "E7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "P120",
+  "start": [
+   "D6",
+   "E7"
+  ],
+  "finish": "C18",
+  "hands": [
+   "D6",
+   "E7",
+   "G11",
+   "F15",
+   "C18"
+  ],
+  "feet": [
+   "f20",
+   "f3",
+   "f15",
+   "H5"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy",
+   "edits": [
+    {
+     "op": "add_foot",
+     "hold": "H5"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,96 @@
+# FairReach work order: fairreach-test-wall-7
+
+- **P001** (fixed and verified): start on C7, add hold E7. Gap on unseen bodies 1.85 → 0.58, reference grade 5.16 → 4.86.
+- **P002** (fairer, not fully fair): remove D2, add foothold f11. Gap on unseen bodies 1.44 → 1.12, reference grade 11.94 → 11.77.
+- **P003** (fairer, not fully fair): add foothold I11, add hold K13, add hold I2. Gap on unseen bodies 2.33 → 1.17, reference grade 4.25 → 3.93.
+- **P005** (fixed and verified): add hold D3, remove F5. Gap on unseen bodies 1.12 → 0.81, reference grade 3.68 → 3.68.
+- **P006** needs a setter's call: start on K3 makes it fair but moves the grade by -6.87.
+- **P007** (fixed and verified): add foothold H9, remove I10. Gap on unseen bodies 1.39 → 0.55, reference grade 9.78 → 9.41.
+- **P008** (fixed and verified): add hold F14. Gap on unseen bodies 1.29 → 0.95, reference grade 3.63 → 3.38.
+- **P009** (needs a setter's call): add foothold H10, add foothold H13. Gap on unseen bodies 2.21 → 1.02, reference grade 4.01 → 3.80.
+- **P009** needs a setter's call: add hold H5 makes it fair but moves the grade by -0.69.
+- **P012** (needs a setter's call): remove E15, add hold C13. Gap on unseen bodies 1.63 → 1.12, reference grade 4.07 → 4.21.
+- **P012** needs a setter's call: start on H3 makes it fair but moves the grade by -2.67.
+- **P013** (needs a setter's call): remove I3, add foothold f16. Gap on unseen bodies 2.73 → 2.10, reference grade 15.10 → 15.35.
+- **P013** needs a setter's call: start on K3 makes it fair but moves the grade by -13.12.
+- **P015** (fixed and verified): remove D14, add foothold C13. Gap on unseen bodies 1.23 → 0.90, reference grade 5.31 → 5.61.
+- **P016** (fairer, not fully fair): remove C12, remove E11. Gap on unseen bodies 2.14 → 1.75, reference grade 10.74 → 11.01.
+- **P017** (fixed and verified): start on A8, add foothold C9. Gap on unseen bodies 1.32 → 0.47, reference grade 4.84 → 4.64.
+- **P018** (fixed and verified): add hold B8, add hold B6. Gap on unseen bodies 2.12 → 0.97, reference grade 6.18 → 5.83.
+- **P019** (fixed and verified): add hold B11, remove C10, add foothold D3. Gap on unseen bodies 2.18 → 0.82, reference grade 5.53 → 5.33.
+- **P020** (fixed and verified): start on C8, add hold E8. Gap on unseen bodies 1.44 → 0.49, reference grade 3.95 → 3.70.
+- **P021** (fixed and verified): remove I15, add hold I13. Gap on unseen bodies 1.07 → 0.81, reference grade 5.59 → 5.59.
+- **P025** (fixed and verified): start on C7, add hold B5. Gap on unseen bodies 1.48 → 0.57, reference grade 4.28 → 4.15.
+- **P027** (needs a setter's call): add foothold B5, add foothold D6. Gap on unseen bodies 3.19 → 1.08, reference grade 7.93 → 7.60.
+- **P027** needs a setter's call: add hold D4 makes it fair but moves the grade by -2.94.
+- **P028** needs a setter's call: add foothold C6 makes it fair but moves the grade by -3.07.
+- **P029** (needs a setter's call): start on I8, start on K7. Gap on unseen bodies 1.98 → 1.03, reference grade 5.76 → 5.37.
+- **P029** needs a setter's call: add hold I5 makes it fair but moves the grade by -2.54.
+- **P030** needs a setter's call: add hold H5 makes it fair but moves the grade by -1.92.
+- **P031** needs a setter's call: start on F3 makes it fair but moves the grade by -5.18.
+- **P032** (fixed and verified): add hold D5, add hold F6, remove C16. Gap on unseen bodies 3.27 → 0.53, reference grade 5.98 → 6.31.
+- **P033** (needs a setter's call): add hold E10, remove G11. Gap on unseen bodies 2.21 → 1.87, reference grade 16.35 → 16.68.
+- **P033** needs a setter's call: start on K2 makes it fair but moves the grade by -7.61.
+- **P034** (fixed and verified): add hold B6, start on B5. Gap on unseen bodies 1.84 → 0.72, reference grade 8.07 → 7.79.
+- **P035** (needs a setter's call): add hold D5. Gap on unseen bodies 3.60 → 1.35, reference grade 8.98 → 8.98.
+- **P035** needs a setter's call: start on A7 makes it fair but moves the grade by -2.79.
+- **P040** (fixed and verified): add foothold B7, add hold B8. Gap on unseen bodies 1.19 → 0.80, reference grade 4.93 → 4.62.
+- **P041** (fixed and verified): add foothold D11, start on J7, add hold I6. Gap on unseen bodies 3.08 → 0.98, reference grade 6.88 → 6.71.
+- **P043** needs a setter's call: add hold E2 makes it fair but moves the grade by -0.69.
+- **P045** (fixed and verified): add hold J13, remove K14. Gap on unseen bodies 1.68 → 0.81, reference grade 5.92 → 6.20.
+- **P046** (fixed and verified): remove H6, add foothold G7. Gap on unseen bodies 1.18 → 0.86, reference grade 5.46 → 5.50.
+- **P051** (fixed and verified): add hold B5, add hold B7. Gap on unseen bodies 1.61 → 0.79, reference grade 4.61 → 4.26.
+- **P053** needs a setter's call: add hold J3 makes it fair but moves the grade by -0.65.
+- **P054** needs a setter's call: start on D3 makes it fair but moves the grade by -6.67.
+- **P055** (fixed and verified): add hold G6, add foothold G8. Gap on unseen bodies 1.22 → 0.43, reference grade 3.71 → 3.52.
+- **P057** (needs a setter's call): add foothold D14, add foothold E14. Gap on unseen bodies 1.96 → 1.64, reference grade 10.73 → 10.51.
+- **P057** needs a setter's call: start on B8 makes it fair but moves the grade by -3.82.
+- **P058** (fixed and verified): start on B8. Gap on unseen bodies 1.60 → 0.93, reference grade 5.41 → 5.16.
+- **P059** (fixed and verified): start on A7, add hold C8. Gap on unseen bodies 1.46 → 0.45, reference grade 4.32 → 3.95.
+- **P060** (fixed and verified): add hold D4, start on D6. Gap on unseen bodies 2.20 → 0.51, reference grade 5.20 → 5.01.
+- **P061** (fairer, not fully fair): remove G11, add hold I13. Gap on unseen bodies 2.10 → 1.76, reference grade 12.64 → 12.51.
+- **P063** (fixed and verified): start on J7, add hold H6. Gap on unseen bodies 1.46 → 0.36, reference grade 2.87 → 2.70.
+- **P066** needs a setter's call: add foothold D8 makes it fair but moves the grade by -1.97.
+- **P067** (needs a setter's call): remove H16, remove F15. Gap on unseen bodies 2.83 → 2.37, reference grade 12.82 → 13.09.
+- **P067** needs a setter's call: start on C3 makes it fair but moves the grade by -8.32.
+- **P068** (fixed and verified): add hold C9, remove A10. Gap on unseen bodies 1.31 → 0.78, reference grade 6.10 → 5.88.
+- **P070** (needs a setter's call): add foothold I13. Gap on unseen bodies 3.69 → 1.31, reference grade 8.17 → 8.17.
+- **P070** needs a setter's call: add foothold J12 makes it fair but moves the grade by -1.14.
+- **P071** (fixed and verified): add foothold E8, add foothold F11. Gap on unseen bodies 1.37 → 0.97, reference grade 6.82 → 6.53.
+- **P072** (fixed and verified): start on H7, add hold I9. Gap on unseen bodies 1.08 → 0.60, reference grade 2.36 → 2.15.
+- **P073** (fixed and verified): add hold C8, start on A7. Gap on unseen bodies 1.39 → 0.69, reference grade 4.91 → 5.20.
+- **P075** needs a setter's call: start on C3 makes it fair but moves the grade by -7.93.
+- **P076** (needs a setter's call): add hold E4. Gap on unseen bodies 2.19 → 1.12, reference grade 6.65 → 6.61.
+- **P076** needs a setter's call: add hold H11 makes it fair but moves the grade by -2.18.
+- **P077** (needs a setter's call): remove f2, add hold C2. Gap on unseen bodies 1.71 → 1.43, reference grade 12.14 → 12.18.
+- **P077** needs a setter's call: start on C3 makes it fair but moves the grade by -6.98.
+- **P078** (needs a setter's call): remove F11, add hold D9. Gap on unseen bodies 1.70 → 1.44, reference grade 10.48 → 10.39.
+- **P078** needs a setter's call: start on F3 makes it fair but moves the grade by -7.39.
+- **P079** needs a setter's call: start on F8 makes it fair but moves the grade by -3.41.
+- **P083** needs a setter's call: start on F8 makes it fair but moves the grade by -1.68.
+- **P085** (fixed and verified): add foothold D9, add foothold F10. Gap on unseen bodies 2.06 → 0.78, reference grade 8.63 → 8.34.
+- **P086** needs a setter's call: add hold E12 makes it fair but moves the grade by -0.79.
+- **P087** (fixed and verified): start on B7, start on C7. Gap on unseen bodies 1.54 → 0.81, reference grade 6.02 → 5.96.
+- **P088** needs a setter's call: start on G7 makes it fair but moves the grade by -2.12.
+- **P091** needs a setter's call: start on E3 makes it fair but moves the grade by -6.35.
+- **P092** needs a setter's call: add hold C11 makes it fair but moves the grade by -1.50.
+- **P093** (fixed and verified): add hold G8, add foothold J8. Gap on unseen bodies 1.89 → 0.69, reference grade 6.21 → 5.93.
+- **P095** needs a setter's call: start on J3 makes it fair but moves the grade by -7.11.
+- **P098** (fixed and verified): add hold C14, add foothold E12, remove D14. Gap on unseen bodies 2.90 → 0.74, reference grade 9.92 → 10.27.
+- **P099** needs a setter's call: start on H3 makes it fair but moves the grade by -4.28.
+- **P100** (fixed and verified): start on E8, add hold F10. Gap on unseen bodies 1.42 → 0.37, reference grade 3.00 → 2.82.
+- **P101** needs a setter's call: start on F3 makes it fair but moves the grade by -8.16.
+- **P102** (fixed and verified): add foothold D8, add foothold D9. Gap on unseen bodies 2.58 → 0.59, reference grade 7.02 → 6.87.
+- **P104** (fixed and verified): add hold A11, remove B10. Gap on unseen bodies 1.27 → 0.55, reference grade 3.82 → 3.98.
+- **P105** (needs a setter's call): remove B12, remove B15. Gap on unseen bodies 1.72 → 1.34, reference grade 12.15 → 12.33.
+- **P105** needs a setter's call: start on C2 makes it fair but moves the grade by -4.91.
+- **P106** (fixed and verified): add hold E13, add hold E15. Gap on unseen bodies 1.61 → 0.60, reference grade 5.76 → 5.56.
+- **P107** needs a setter's call: start on K3 makes it fair but moves the grade by -5.75.
+- **P108** (needs a setter's call): remove J7, add hold I9. Gap on unseen bodies 1.70 → 1.34, reference grade 7.38 → 7.63.
+- **P108** needs a setter's call: remove J5 makes it fair but moves the grade by +2.05.
+- **P109** (fixed and verified): add foothold G7, add hold H9. Gap on unseen bodies 1.59 → 0.98, reference grade 4.88 → 4.72.
+- **P111** (fixed and verified): start on H8, remove G8. Gap on unseen bodies 1.30 → 0.67, reference grade 4.14 → 4.07.
+- **P113** (fixed and verified): start on C7, add foothold E7. Gap on unseen bodies 1.44 → 0.50, reference grade 4.99 → 4.76.
+- **P117** needs a setter's call: add hold F17 makes it fair but moves the grade by -1.48.
+- **P118** needs a setter's call: add hold G11 makes it fair but moves the grade by -1.88.
+- **P120** (fixed and verified): add foothold H5. Gap on unseen bodies 2.50 → 0.84, reference grade 6.45 → 6.30.

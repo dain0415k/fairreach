@@ -1,0 +1,2161 @@
+[
+ {
+  "name": "P001",
+  "start": [
+   "A2"
+  ],
+  "finish": "E17",
+  "hands": [
+   "A2",
+   "C3",
+   "B5",
+   "E6",
+   "E7",
+   "F9",
+   "E11",
+   "F13",
+   "H14",
+   "G16",
+   "E17"
+  ],
+  "feet": [
+   "f5",
+   "f20",
+   "f15"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P002",
+  "start": [
+   "A4",
+   "B4"
+  ],
+  "finish": "D18",
+  "hands": [
+   "A4",
+   "B4",
+   "C8",
+   "B12",
+   "E14",
+   "D18"
+  ],
+  "feet": [
+   "f7",
+   "f6",
+   "f13",
+   "f10"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P003",
+  "start": [
+   "J4"
+  ],
+  "finish": "H17",
+  "hands": [
+   "J4",
+   "H7",
+   "G10",
+   "I13",
+   "H17"
+  ],
+  "feet": [
+   "f10",
+   "f12"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P004",
+  "start": [
+   "E2"
+  ],
+  "finish": "G17",
+  "hands": [
+   "E2",
+   "E4",
+   "B5",
+   "A6",
+   "A8",
+   "C9",
+   "E10",
+   "D12",
+   "E14",
+   "E15",
+   "F16",
+   "G17"
+  ],
+  "feet": [
+   "f15",
+   "f12",
+   "f17"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P005",
+  "start": [
+   "F2",
+   "G1"
+  ],
+  "finish": "I17",
+  "hands": [
+   "F2",
+   "G1",
+   "G3",
+   "D4",
+   "B5",
+   "B7",
+   "D8",
+   "C9",
+   "D10",
+   "C11",
+   "C13",
+   "F14",
+   "H15",
+   "I17"
+  ],
+  "feet": [
+   "f13",
+   "f2",
+   "f8"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P006",
+  "start": [
+   "I1",
+   "K1"
+  ],
+  "finish": "E18",
+  "hands": [
+   "I1",
+   "K1",
+   "G2",
+   "H4",
+   "J5",
+   "H7",
+   "J9",
+   "I10",
+   "H11",
+   "G13",
+   "I14",
+   "G16",
+   "E18"
+  ],
+  "feet": [
+   "f16",
+   "f11",
+   "f9"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P007",
+  "start": [
+   "E2",
+   "E1"
+  ],
+  "finish": "E18",
+  "hands": [
+   "E2",
+   "E1",
+   "E3",
+   "E6",
+   "F7",
+   "G8",
+   "G10",
+   "F12",
+   "G13",
+   "E14",
+   "E16",
+   "E18"
+  ],
+  "feet": [
+   "f9",
+   "f16",
+   "f10"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P008",
+  "start": [
+   "J2",
+   "K2"
+  ],
+  "finish": "H17",
+  "hands": [
+   "J2",
+   "K2",
+   "K4",
+   "K6",
+   "J9",
+   "J11",
+   "H13",
+   "G15",
+   "H17"
+  ],
+  "feet": [
+   "f12",
+   "f6",
+   "f15"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P009",
+  "start": [
+   "K1",
+   "K2"
+  ],
+  "finish": "H17",
+  "hands": [
+   "K1",
+   "K2",
+   "I3",
+   "K5",
+   "J6",
+   "I9",
+   "I11",
+   "I13",
+   "H15",
+   "H17"
+  ],
+  "feet": [
+   "f1",
+   "f7",
+   "f6"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P010",
+  "start": [
+   "H5",
+   "I6"
+  ],
+  "finish": "F18",
+  "hands": [
+   "H5",
+   "I6",
+   "J8",
+   "J10",
+   "G13",
+   "G14",
+   "F15",
+   "F18"
+  ],
+  "feet": [
+   "f14",
+   "f15"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P011",
+  "start": [
+   "B2"
+  ],
+  "finish": "E17",
+  "hands": [
+   "B2",
+   "B3",
+   "C4",
+   "C5",
+   "E7",
+   "E10",
+   "C11",
+   "C13",
+   "D14",
+   "B16",
+   "E17"
+  ],
+  "feet": [
+   "f14",
+   "f19",
+   "f21"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P012",
+  "start": [
+   "D2",
+   "E2"
+  ],
+  "finish": "J18",
+  "hands": [
+   "D2",
+   "E2",
+   "F3",
+   "E6",
+   "F7",
+   "E8",
+   "G9",
+   "I10",
+   "J12",
+   "I13",
+   "I16",
+   "J18"
+  ],
+  "feet": [
+   "f13",
+   "f6",
+   "f20"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P013",
+  "start": [
+   "J1",
+   "H2"
+  ],
+  "finish": "F18",
+  "hands": [
+   "J1",
+   "H2",
+   "H3",
+   "I4",
+   "G5",
+   "G7",
+   "J8",
+   "I9",
+   "F10",
+   "E12",
+   "G13",
+   "E15",
+   "F17",
+   "F18"
+  ],
+  "feet": [
+   "f10",
+   "f16",
+   "f20"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P014",
+  "start": [
+   "D5",
+   "C5"
+  ],
+  "finish": "C17",
+  "hands": [
+   "D5",
+   "C5",
+   "D7",
+   "E10",
+   "C11",
+   "D13",
+   "E16",
+   "C17"
+  ],
+  "feet": [
+   "f18",
+   "f15",
+   "f22"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P015",
+  "start": [
+   "H7",
+   "I7"
+  ],
+  "finish": "H18",
+  "hands": [
+   "H7",
+   "I7",
+   "F11",
+   "E15",
+   "H18"
+  ],
+  "feet": [
+   "f16",
+   "f13",
+   "f22",
+   "f7"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P016",
+  "start": [
+   "D2"
+  ],
+  "finish": "C17",
+  "hands": [
+   "D2",
+   "C3",
+   "D5",
+   "E7",
+   "D9",
+   "D10",
+   "C12",
+   "C15",
+   "C17"
+  ],
+  "feet": [
+   "f18",
+   "f2",
+   "f3"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P017",
+  "start": [
+   "C4"
+  ],
+  "finish": "D18",
+  "hands": [
+   "C4",
+   "F5",
+   "D8",
+   "E12",
+   "B14",
+   "E15",
+   "D18"
+  ],
+  "feet": [
+   "f5",
+   "f10"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P018",
+  "start": [
+   "F4",
+   "E4"
+  ],
+  "finish": "E18",
+  "hands": [
+   "F4",
+   "E4",
+   "D5",
+   "C6",
+   "F7",
+   "G10",
+   "H12",
+   "E14",
+   "C15",
+   "B17",
+   "E18"
+  ],
+  "feet": [
+   "f12",
+   "f2",
+   "f5",
+   "f10"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P019",
+  "start": [
+   "K6",
+   "J6"
+  ],
+  "finish": "J18",
+  "hands": [
+   "K6",
+   "J6",
+   "I9",
+   "J12",
+   "I14",
+   "G16",
+   "J18"
+  ],
+  "feet": [
+   "f13",
+   "f6",
+   "f5"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P020",
+  "start": [
+   "E5",
+   "F5"
+  ],
+  "finish": "G18",
+  "hands": [
+   "E5",
+   "F5",
+   "D6",
+   "E9",
+   "D12",
+   "B15",
+   "D16",
+   "G18"
+  ],
+  "feet": [
+   "f5",
+   "f14"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P021",
+  "start": [
+   "B6"
+  ],
+  "finish": "B18",
+  "hands": [
+   "B6",
+   "C10",
+   "D13",
+   "B15",
+   "B18"
+  ],
+  "feet": [
+   "f12",
+   "f13",
+   "f5",
+   "f21"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P022",
+  "start": [
+   "J2",
+   "K2"
+  ],
+  "finish": "K17",
+  "hands": [
+   "J2",
+   "K2",
+   "I3",
+   "K4",
+   "K7",
+   "J8",
+   "J9",
+   "K10",
+   "J12",
+   "K14",
+   "K15",
+   "K17"
+  ],
+  "feet": [
+   "f14",
+   "f11",
+   "f15"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P023",
+  "start": [
+   "C4"
+  ],
+  "finish": "E18",
+  "hands": [
+   "C4",
+   "E5",
+   "E8",
+   "G9",
+   "H11",
+   "I12",
+   "F13",
+   "C14",
+   "D16",
+   "B17",
+   "E18"
+  ],
+  "feet": [
+   "f5",
+   "f4",
+   "f22"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P024",
+  "start": [
+   "J1",
+   "I1"
+  ],
+  "finish": "J18",
+  "hands": [
+   "J1",
+   "I1",
+   "G3",
+   "F4",
+   "F6",
+   "E8",
+   "F10",
+   "G11",
+   "I12",
+   "J13",
+   "I14",
+   "I15",
+   "J18"
+  ],
+  "feet": [
+   "f20",
+   "f14",
+   "f9"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P025",
+  "start": [
+   "H5"
+  ],
+  "finish": "I17",
+  "hands": [
+   "H5",
+   "E6",
+   "D8",
+   "E13",
+   "G15",
+   "I17"
+  ],
+  "feet": [
+   "f22",
+   "f8"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P026",
+  "start": [
+   "E6",
+   "E5"
+  ],
+  "finish": "C18",
+  "hands": [
+   "E6",
+   "E5",
+   "F10",
+   "C11",
+   "D15",
+   "F17",
+   "C18"
+  ],
+  "feet": [
+   "f8",
+   "f3",
+   "f11",
+   "f4"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P027",
+  "start": [
+   "F5",
+   "G6"
+  ],
+  "finish": "C18",
+  "hands": [
+   "F5",
+   "G6",
+   "D7",
+   "B10",
+   "D13",
+   "F15",
+   "C18"
+  ],
+  "feet": [
+   "f15",
+   "f8",
+   "f18",
+   "f4"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P028",
+  "start": [
+   "G4"
+  ],
+  "finish": "G18",
+  "hands": [
+   "G4",
+   "I6",
+   "G8",
+   "I11",
+   "K12",
+   "J16",
+   "G18"
+  ],
+  "feet": [
+   "f16",
+   "f8"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P029",
+  "start": [
+   "D6"
+  ],
+  "finish": "G17",
+  "hands": [
+   "D6",
+   "G9",
+   "J11",
+   "G12",
+   "G17"
+  ],
+  "feet": [
+   "f19",
+   "f1"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P030",
+  "start": [
+   "A4"
+  ],
+  "finish": "C18",
+  "hands": [
+   "A4",
+   "B7",
+   "A9",
+   "D11",
+   "C12",
+   "E13",
+   "G15",
+   "F17",
+   "C18"
+  ],
+  "feet": [
+   "f4",
+   "f2"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P031",
+  "start": [
+   "E7"
+  ],
+  "finish": "K17",
+  "hands": [
+   "E7",
+   "E12",
+   "F14",
+   "I16",
+   "K17"
+  ],
+  "feet": [
+   "f6",
+   "f19"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P032",
+  "start": [
+   "F5",
+   "G6"
+  ],
+  "finish": "A17",
+  "hands": [
+   "F5",
+   "G6",
+   "D8",
+   "E10",
+   "G11",
+   "F13",
+   "D15",
+   "A17"
+  ],
+  "feet": [
+   "f8",
+   "f16",
+   "f12",
+   "f13"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P033",
+  "start": [
+   "I4"
+  ],
+  "finish": "I17",
+  "hands": [
+   "I4",
+   "I6",
+   "G8",
+   "E10",
+   "G13",
+   "D14",
+   "G16",
+   "I17"
+  ],
+  "feet": [
+   "f16",
+   "f13"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P034",
+  "start": [
+   "G4",
+   "H4"
+  ],
+  "finish": "H18",
+  "hands": [
+   "G4",
+   "H4",
+   "F8",
+   "C12",
+   "E15",
+   "H18"
+  ],
+  "feet": [
+   "f7",
+   "f13"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P035",
+  "start": [
+   "J4",
+   "H4"
+  ],
+  "finish": "E18",
+  "hands": [
+   "J4",
+   "H4",
+   "G7",
+   "D8",
+   "F11",
+   "E14",
+   "E18"
+  ],
+  "feet": [
+   "f15",
+   "f19",
+   "f18"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P036",
+  "start": [
+   "C6",
+   "B6"
+  ],
+  "finish": "I17",
+  "hands": [
+   "C6",
+   "B6",
+   "C8",
+   "F9",
+   "E11",
+   "C15",
+   "F16",
+   "I17"
+  ],
+  "feet": [
+   "f2",
+   "f3"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P037",
+  "start": [
+   "A2"
+  ],
+  "finish": "H17",
+  "hands": [
+   "A2",
+   "A5",
+   "A7",
+   "B8",
+   "E9",
+   "F11",
+   "G13",
+   "H16",
+   "H17"
+  ],
+  "feet": [
+   "f21",
+   "f17",
+   "f7"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P038",
+  "start": [
+   "B2",
+   "D2"
+  ],
+  "finish": "E18",
+  "hands": [
+   "B2",
+   "D2",
+   "E5",
+   "E7",
+   "C8",
+   "C9",
+   "E10",
+   "G11",
+   "G13",
+   "E15",
+   "E18"
+  ],
+  "feet": [
+   "f14",
+   "f8",
+   "f16"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P039",
+  "start": [
+   "C5",
+   "A5"
+  ],
+  "finish": "D17",
+  "hands": [
+   "C5",
+   "A5",
+   "C6",
+   "D8",
+   "F11",
+   "E14",
+   "D17"
+  ],
+  "feet": [
+   "f21",
+   "f11"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P040",
+  "start": [
+   "G4",
+   "E4"
+  ],
+  "finish": "J17",
+  "hands": [
+   "G4",
+   "E4",
+   "E7",
+   "H9",
+   "K13",
+   "J17"
+  ],
+  "feet": [
+   "f1",
+   "f7"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P041",
+  "start": [
+   "F4",
+   "D4"
+  ],
+  "finish": "C18",
+  "hands": [
+   "F4",
+   "D4",
+   "G7",
+   "D10",
+   "C14",
+   "F17",
+   "C18"
+  ],
+  "feet": [
+   "f7",
+   "f11"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P042",
+  "start": [
+   "F1",
+   "E1"
+  ],
+  "finish": "A17",
+  "hands": [
+   "F1",
+   "E1",
+   "G3",
+   "E4",
+   "F5",
+   "E6",
+   "F7",
+   "D8",
+   "D10",
+   "A11",
+   "C12",
+   "B14",
+   "A17"
+  ],
+  "feet": [
+   "f5",
+   "f10",
+   "f16"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P043",
+  "start": [
+   "J5",
+   "H5"
+  ],
+  "finish": "C18",
+  "hands": [
+   "J5",
+   "H5",
+   "E6",
+   "H7",
+   "H10",
+   "G12",
+   "F17",
+   "C18"
+  ],
+  "feet": [
+   "f13",
+   "f8",
+   "f3",
+   "f15"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P044",
+  "start": [
+   "E1"
+  ],
+  "finish": "D18",
+  "hands": [
+   "E1",
+   "D2",
+   "B3",
+   "C4",
+   "E5",
+   "C6",
+   "C7",
+   "B9",
+   "C10",
+   "D11",
+   "F13",
+   "D14",
+   "E16",
+   "B17",
+   "D18"
+  ],
+  "feet": [
+   "f14",
+   "f13",
+   "f1"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P045",
+  "start": [
+   "E6",
+   "D6"
+  ],
+  "finish": "C18",
+  "hands": [
+   "E6",
+   "D6",
+   "G7",
+   "E11",
+   "C13",
+   "C16",
+   "F17",
+   "C18"
+  ],
+  "feet": [
+   "f15",
+   "f3"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P046",
+  "start": [
+   "H5"
+  ],
+  "finish": "D17",
+  "hands": [
+   "H5",
+   "F9",
+   "E13",
+   "D17"
+  ],
+  "feet": [
+   "f15",
+   "f5",
+   "f8",
+   "f3"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P047",
+  "start": [
+   "I2",
+   "J1"
+  ],
+  "finish": "G18",
+  "hands": [
+   "I2",
+   "J1",
+   "K3",
+   "J5",
+   "I6",
+   "I8",
+   "H11",
+   "G12",
+   "G14",
+   "H15",
+   "G18"
+  ],
+  "feet": [
+   "f19",
+   "f15",
+   "f8"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P048",
+  "start": [
+   "G5",
+   "H5"
+  ],
+  "finish": "F18",
+  "hands": [
+   "G5",
+   "H5",
+   "J7",
+   "G9",
+   "I11",
+   "F13",
+   "H16",
+   "F18"
+  ],
+  "feet": [
+   "f17",
+   "f8"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P049",
+  "start": [
+   "E6"
+  ],
+  "finish": "C17",
+  "hands": [
+   "E6",
+   "F9",
+   "G12",
+   "F14",
+   "C17"
+  ],
+  "feet": [
+   "f19",
+   "f20",
+   "f13",
+   "f10"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P050",
+  "start": [
+   "K6",
+   "K5"
+  ],
+  "finish": "K17",
+  "hands": [
+   "K6",
+   "K5",
+   "I8",
+   "K11",
+   "K14",
+   "K17"
+  ],
+  "feet": [
+   "f14",
+   "f5",
+   "f15"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P051",
+  "start": [
+   "C1",
+   "E1"
+  ],
+  "finish": "E17",
+  "hands": [
+   "C1",
+   "E1",
+   "A2",
+   "A3",
+   "B4",
+   "C5",
+   "C6",
+   "B7",
+   "A9",
+   "A10",
+   "B12",
+   "B13",
+   "B16",
+   "E17"
+  ],
+  "feet": [
+   "f20",
+   "f5",
+   "f19"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P052",
+  "start": [
+   "A7",
+   "A6"
+  ],
+  "finish": "F18",
+  "hands": [
+   "A7",
+   "A6",
+   "C10",
+   "C15",
+   "F18"
+  ],
+  "feet": [
+   "f1",
+   "f19"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P053",
+  "start": [
+   "C5",
+   "D4"
+  ],
+  "finish": "B18",
+  "hands": [
+   "C5",
+   "D4",
+   "A7",
+   "C8",
+   "A10",
+   "A12",
+   "A15",
+   "B18"
+  ],
+  "feet": [
+   "f3",
+   "f21",
+   "f22",
+   "f9"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P054",
+  "start": [
+   "E5",
+   "F5"
+  ],
+  "finish": "F18",
+  "hands": [
+   "E5",
+   "F5",
+   "I7",
+   "J10",
+   "G12",
+   "E15",
+   "F18"
+  ],
+  "feet": [
+   "f15",
+   "f3"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P055",
+  "start": [
+   "D4"
+  ],
+  "finish": "C18",
+  "hands": [
+   "D4",
+   "D7",
+   "A9",
+   "B11",
+   "C14",
+   "C18"
+  ],
+  "feet": [
+   "f1",
+   "f5",
+   "f14"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P056",
+  "start": [
+   "H2",
+   "I1"
+  ],
+  "finish": "I17",
+  "hands": [
+   "H2",
+   "I1",
+   "I4",
+   "K5",
+   "K8",
+   "J9",
+   "K10",
+   "J12",
+   "H13",
+   "F14",
+   "H15",
+   "F16",
+   "I17"
+  ],
+  "feet": [
+   "f19",
+   "f6",
+   "f2"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P057",
+  "start": [
+   "K4"
+  ],
+  "finish": "A18",
+  "hands": [
+   "K4",
+   "J6",
+   "G9",
+   "E11",
+   "C14",
+   "A18"
+  ],
+  "feet": [
+   "f3",
+   "f10"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P058",
+  "start": [
+   "D4"
+  ],
+  "finish": "E18",
+  "hands": [
+   "D4",
+   "C9",
+   "D12",
+   "B14",
+   "B17",
+   "E18"
+  ],
+  "feet": [
+   "f17",
+   "f11",
+   "f12",
+   "f3"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P059",
+  "start": [
+   "B5"
+  ],
+  "finish": "B18",
+  "hands": [
+   "B5",
+   "B7",
+   "C9",
+   "E13",
+   "C14",
+   "E16",
+   "B18"
+  ],
+  "feet": [
+   "f7",
+   "f17"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P060",
+  "start": [
+   "J1",
+   "J2"
+  ],
+  "finish": "I17",
+  "hands": [
+   "J1",
+   "J2",
+   "J4",
+   "K6",
+   "J7",
+   "K9",
+   "J11",
+   "G13",
+   "H15",
+   "H16",
+   "I17"
+  ],
+  "feet": [
+   "f22",
+   "f6",
+   "f16"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P061",
+  "start": [
+   "B5"
+  ],
+  "finish": "G18",
+  "hands": [
+   "B5",
+   "B9",
+   "E11",
+   "B12",
+   "D15",
+   "G18"
+  ],
+  "feet": [
+   "f20",
+   "f10",
+   "f11",
+   "f2"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P062",
+  "start": [
+   "E1",
+   "C2"
+  ],
+  "finish": "G17",
+  "hands": [
+   "E1",
+   "C2",
+   "D3",
+   "E4",
+   "B5",
+   "B6",
+   "B8",
+   "C10",
+   "D13",
+   "E15",
+   "G17"
+  ],
+  "feet": [
+   "f17",
+   "f11",
+   "f20"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P063",
+  "start": [
+   "G5"
+  ],
+  "finish": "H18",
+  "hands": [
+   "G5",
+   "G8",
+   "H13",
+   "F15",
+   "H18"
+  ],
+  "feet": [
+   "f7",
+   "f6"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P064",
+  "start": [
+   "H6"
+  ],
+  "finish": "G18",
+  "hands": [
+   "H6",
+   "K7",
+   "K10",
+   "J14",
+   "G18"
+  ],
+  "feet": [
+   "f8",
+   "f19",
+   "f3",
+   "f17"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P065",
+  "start": [
+   "C2",
+   "E1"
+  ],
+  "finish": "E17",
+  "hands": [
+   "C2",
+   "E1",
+   "B4",
+   "C6",
+   "A7",
+   "A10",
+   "B12",
+   "D13",
+   "D14",
+   "D15",
+   "E17"
+  ],
+  "feet": [
+   "f16",
+   "f10",
+   "f17"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P066",
+  "start": [
+   "J4"
+  ],
+  "finish": "J17",
+  "hands": [
+   "J4",
+   "K8",
+   "K13",
+   "H14",
+   "J17"
+  ],
+  "feet": [
+   "f7",
+   "f3",
+   "f11",
+   "f4"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P067",
+  "start": [
+   "C1",
+   "C2"
+  ],
+  "finish": "D18",
+  "hands": [
+   "C1",
+   "C2",
+   "C4",
+   "B5",
+   "B8",
+   "A9",
+   "A12",
+   "A13",
+   "A15",
+   "A16",
+   "B17",
+   "D18"
+  ],
+  "feet": [
+   "f3",
+   "f8",
+   "f14"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P068",
+  "start": [
+   "K7"
+  ],
+  "finish": "G17",
+  "hands": [
+   "K7",
+   "I10",
+   "K12",
+   "I14",
+   "F15",
+   "G17"
+  ],
+  "feet": [
+   "f12",
+   "f21"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P069",
+  "start": [
+   "F6",
+   "D6"
+  ],
+  "finish": "E18",
+  "hands": [
+   "F6",
+   "D6",
+   "C8",
+   "B9",
+   "E11",
+   "H15",
+   "E18"
+  ],
+  "feet": [
+   "f3",
+   "f16",
+   "f5",
+   "f12"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P070",
+  "start": [
+   "E7"
+  ],
+  "finish": "K18",
+  "hands": [
+   "E7",
+   "G10",
+   "J12",
+   "I16",
+   "K18"
+  ],
+  "feet": [
+   "f18",
+   "f15",
+   "f1"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P071",
+  "start": [
+   "B5"
+  ],
+  "finish": "E18",
+  "hands": [
+   "B5",
+   "C8",
+   "D11",
+   "F12",
+   "E16",
+   "E18"
+  ],
+  "feet": [
+   "f10",
+   "f21"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P072",
+  "start": [
+   "C6"
+  ],
+  "finish": "C17",
+  "hands": [
+   "C6",
+   "A10",
+   "A13",
+   "C17"
+  ],
+  "feet": [
+   "f10",
+   "f5",
+   "f14"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P073",
+  "start": [
+   "I2",
+   "H1"
+  ],
+  "finish": "D17",
+  "hands": [
+   "I2",
+   "H1",
+   "I5",
+   "I6",
+   "I9",
+   "I11",
+   "G12",
+   "H14",
+   "F15",
+   "D17"
+  ],
+  "feet": [
+   "f12",
+   "f22",
+   "f4"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P074",
+  "start": [
+   "J5",
+   "K5"
+  ],
+  "finish": "I17",
+  "hands": [
+   "J5",
+   "K5",
+   "G6",
+   "E8",
+   "D10",
+   "D13",
+   "G15",
+   "I17"
+  ],
+  "feet": [
+   "f15",
+   "f14",
+   "f22",
+   "f7"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P075",
+  "start": [
+   "D6",
+   "E7"
+  ],
+  "finish": "A17",
+  "hands": [
+   "D6",
+   "E7",
+   "B8",
+   "B10",
+   "A12",
+   "A14",
+   "A16",
+   "A17"
+  ],
+  "feet": [
+   "f2",
+   "f3",
+   "f10",
+   "f21"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P076",
+  "start": [
+   "J1",
+   "I1"
+  ],
+  "finish": "H17",
+  "hands": [
+   "J1",
+   "I1",
+   "I3",
+   "I5",
+   "I7",
+   "I10",
+   "K12",
+   "I13",
+   "J15",
+   "H16",
+   "H17"
+  ],
+  "feet": [
+   "f12",
+   "f11",
+   "f21"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ },
+ {
+  "name": "P077",
+  "start": [
+   "G5"
+  ],
+  "finish": "I18",
+  "hands": [
+   "G5",
+   "G8",
+   "I10",
+   "G13",
+   "H15",
+   "F17",
+   "I18"
+  ],
+  "feet": [
+   "f17",
+   "f15",
+   "f4",
+   "f10"
+  ],
+  "note": "generated, style=reachy",
+  "meta": {
+   "style": "reachy"
+  }
+ },
+ {
+  "name": "P078",
+  "start": [
+   "K4",
+   "I4"
+  ],
+  "finish": "I17",
+  "hands": [
+   "K4",
+   "I4",
+   "I7",
+   "J11",
+   "H12",
+   "J14",
+   "K15",
+   "I17"
+  ],
+  "feet": [
+   "f2",
+   "f7"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P079",
+  "start": [
+   "E4",
+   "C4"
+  ],
+  "finish": "E18",
+  "hands": [
+   "E4",
+   "C4",
+   "E7",
+   "G9",
+   "E10",
+   "C11",
+   "A13",
+   "D16",
+   "B17",
+   "E18"
+  ],
+  "feet": [
+   "f9",
+   "f14",
+   "f6"
+  ],
+  "note": "generated, style=mixed",
+  "meta": {
+   "style": "mixed"
+  }
+ },
+ {
+  "name": "P080",
+  "start": [
+   "J1",
+   "I1"
+  ],
+  "finish": "C18",
+  "hands": [
+   "J1",
+   "I1",
+   "K2",
+   "J4",
+   "I5",
+   "G7",
+   "F8",
+   "D9",
+   "B10",
+   "A11",
+   "A13",
+   "B14",
+   "B17",
+   "C18"
+  ],
+  "feet": [
+   "f1",
+   "f19",
+   "f11"
+  ],
+  "note": "generated, style=cramped",
+  "meta": {
+   "style": "cramped"
+  }
+ }
+]
